@@ -82,9 +82,11 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:#fff;width:44px;height:44px;cursor:pointer;font-size:18px}
 
 /* HERO */
-.hero{padding:70px 0 110px;overflow:hidden}
-.hero-bg{position:absolute;inset:-80px 0 0;background:url("assets/img/TNAM-BG1-min.jpg") center top/cover no-repeat;opacity:.9;z-index:-1}
-.hero-grid{display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:center}
+.hero{padding:70px 0 0;overflow:hidden}
+.hero-bg{position:absolute;inset:-80px 0 0;background:url("assets/img/hero-bg.webp") right center/cover no-repeat;z-index:-1}
+.hero-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(to bottom,transparent,var(--black))}
+.hero-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:40px;align-items:end}
+.hero-copy{padding-bottom:110px}
 .hero .kick{margin-bottom:28px}
 .hero h1{font-size:clamp(34px,3.7vw,58px);line-height:1.02}
 .hero h1 .g{display:inline}
@@ -94,8 +96,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .chip{background:var(--grad-btn);background-size:180% 100%;color:#fff;font-family:var(--body);font-weight:800;font-size:16px;padding:12px 26px;min-width:120px;text-align:center}
 .chips .plus{color:#fff;font-size:20px;font-weight:300}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-media{position:relative}
-.hero-media img{width:100%;filter:drop-shadow(0 40px 80px rgba(91,18,232,.35))}
+.hero-media{position:relative;align-self:end;display:flex;justify-content:center}
+.hero-media img{display:block;width:auto;max-width:100%;max-height:760px;filter:drop-shadow(0 30px 70px rgba(166,75,228,.35));-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent);mask-image:linear-gradient(to bottom,#000 82%,transparent)}
 .seat{position:absolute;left:-30px;bottom:30px;background:rgba(12,11,18,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:10px;padding:18px 22px;min-width:240px}
 .seat .mono{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .seat .num{font-family:var(--head);font-weight:700;font-size:40px;color:#fff;line-height:1.1}
@@ -298,7 +300,9 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 @media (max-width:1080px){
   .hero-grid,.res,.inst,.guar,.exp{grid-template-columns:1fr}
   .res.flip .res-media{order:0}
-  .hero-media{max-width:560px}
+  .hero-media{max-width:520px;margin:0 auto}
+  .hero-copy{padding-bottom:20px}
+  .hero-media img{max-height:600px}
   .tk-grid,.sum{grid-template-columns:1fr}
   .mod-ben{grid-template-columns:1fr}
   .nav-links{gap:22px}
@@ -318,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 @media (max-width:640px){
   .wrap{padding:0 20px}
   section{padding:90px 0}
-  .hero{padding:40px 0 80px}
+  .hero{padding:40px 0 0}
   .seat{left:10px;bottom:10px;min-width:0}
   .chip{min-width:0;padding:10px 16px;font-size:14px}
   .res{padding:28px 22px;gap:30px}
@@ -359,7 +363,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="kick">Exclusivo para agencias digitales</span>
       <h1 class="h">El programa <span class="l">definitivo que transforma</span> traffickers y agencias digitales <span class="l">en máquinas de rentabilidad que suman</span> <span class="g">+$15,000 USD mensuales</span> <span class="l">en tiempo récord.</span></h1>
       <p class="sub"><b>Elévate a la posición de dominación en tu nicho</b> y genera ganancias sin depender de ti.</p>
@@ -370,7 +374,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
       </div>
     </div>
     <div class="hero-media">
-      <img src="assets/img/TNAM-Businessman-min.png" alt="Dueño de agencia digital sonriendo frente a su laptop">
+      <img src="assets/img/hero-businessman.webp" alt="Dueño de agencia digital con una tablet">
       <div class="seat">
         <div class="mono">Limitado a solo</div>
         <div class="num">35 <span>agencias</span></div>
