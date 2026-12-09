@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Agency Model — La agencia, reescrita</title>
+<meta name="description" content="The New Agency Model: equipos senior, inteligencia artificial integrada y precios por resultado. Una forma nueva de trabajar con una agencia.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0D0D0B;
+  --char:#171714;
+  --line:#2A2A26;
+  --cream:#F1ECE2;
+  --cream-2:#B9B4AA;
+  --cream-3:#7D796F;
+  --acid:#D7FF3C;
+  --ember:#FF5A1F;
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --max:1320px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acid);color:var(--black)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+.it{font-family:var(--serif);font-style:italic;font-weight:400}
+.acid{color:var(--acid)}
+.muted{color:var(--cream-2)}
+section{position:relative;padding:150px 0;border-top:1px solid var(--line)}
+
+/* grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 28px;border-radius:0;font-family:var(--sans);font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;transition:background .25s,color .25s,border-color .25s}
+.btn-acid{background:var(--acid);color:var(--black)}
+.btn-acid:hover{background:var(--cream)}
+.btn-ghost{border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--cream)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(13,13,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.logo-mark{width:30px;height:30px;display:grid;place-items:center;background:var(--acid);color:var(--black);font-family:var(--serif);font-style:italic;font-size:22px;line-height:1}
+.nav-links{display:flex;gap:34px;font-size:14px;color:var(--cream-2)}
+.nav-links a:hover{color:var(--cream)}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--cream);font-family:var(--mono);font-size:12px;letter-spacing:.1em;cursor:pointer}
+
+/* HERO */
+.hero{padding:190px 0 0;border-top:0;min-height:100vh;display:flex;flex-direction:column}
+.hero-top{display:flex;justify-content:space-between;gap:30px;color:var(--cream-3);margin-bottom:46px}
+.hero-top span:nth-child(2){color:var(--acid)}
+.hero h1{font-family:var(--sans);font-weight:500;font-size:clamp(56px,10.4vw,168px);line-height:.9;letter-spacing:-.055em}
+.hero h1 .it{letter-spacing:-.02em;color:var(--acid)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero h1 .line > span{display:inline-block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-top:70px;padding-bottom:70px}
+.hero-bottom p{font-size:21px;line-height:1.5;color:var(--cream-2);max-width:560px}
+.hero-bottom p strong{color:var(--cream);font-weight:500}
+.hero-cta{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--char)}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:slide 38s linear infinite}
+.marquee-track span{font-family:var(--serif);font-size:42px;white-space:nowrap;display:flex;align-items:center;gap:60px}
+.marquee-track span::after{content:"✳";color:var(--acid);font-size:28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* SECTION HEAD */
+.s-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:80px}
+.s-head .mono{color:var(--cream-3);padding-top:14px}
+.s-head h2{font-family:var(--sans);font-weight:500;font-size:clamp(40px,5.4vw,80px);line-height:.98;letter-spacing:-.045em;max-width:980px}
+.s-head h2 .it{color:var(--acid);letter-spacing:-.01em}
+
+/* MANIFESTO */
+.manifesto p{font-family:var(--serif);font-size:clamp(32px,3.8vw,58px);line-height:1.12;letter-spacing:-.01em;max-width:1120px}
+.manifesto p em{color:var(--cream-3);font-style:normal;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ember)}
+.manifesto p b{font-weight:400;color:var(--acid);font-style:italic}
+
+/* VERSUS */
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.vs-col{padding:44px}
+.vs-col + .vs-col{border-left:1px solid var(--line);background:var(--char)}
+.vs-col h3{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:22px;margin-bottom:30px;letter-spacing:-.02em}
+.vs-col h3 .mono{color:var(--cream-3)}
+.vs-col.new h3 .mono{color:var(--acid)}
+.vs-row{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);font-size:16px}
+.vs-row .mono{color:var(--cream-3);font-size:11px;padding-top:3px}
+.vs-col.old .vs-row div{color:var(--cream-3)}
+
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pillar{padding:40px 30px 50px 0;border-right:1px solid var(--line);transition:background .3s}
+.pillar + .pillar{padding-left:30px}
+.pillar:last-child{border-right:0}
+.pillar .num{font-family:var(--serif);font-style:italic;font-size:76px;line-height:1;color:var(--acid);margin-bottom:60px}
+.pillar h3{font-weight:500;font-size:24px;letter-spacing:-.025em;margin-bottom:14px}
+.pillar p{color:var(--cream-2);font-size:16px}
+
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{position:relative;padding:34px 30px 0 0}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+.step::after{content:"";position:absolute;top:-5px;left:0;width:11px;height:11px;background:var(--acid)}
+.step .mono{color:var(--acid);margin-bottom:18px;display:block}
+.step h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-bottom:10px}
+.step p{color:var(--cream-2);font-size:15.5px}
+
+/* PLANS */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.plan{background:var(--black);padding:44px 38px 40px;display:flex;flex-direction:column}
+.plan.feat{background:var(--acid);color:var(--black)}
+.plan .mono{color:var(--cream-3);margin-bottom:28px}
+.plan.feat .mono{color:rgba(13,13,11,.6)}
+.plan h3{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1;margin-bottom:14px}
+.plan .desc{color:var(--cream-2);font-size:16px;margin-bottom:32px;min-height:74px}
+.plan.feat .desc{color:rgba(13,13,11,.75)}
+.plan ul{list-style:none;margin-bottom:40px;flex:1}
+.plan li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:12px}
+.plan.feat li{border-color:rgba(13,13,11,.18)}
+.plan li::before{content:"→";color:var(--acid)}
+.plan.feat li::before{color:var(--black)}
+.plan .btn{justify-content:space-between}
+.plan.feat .btn{background:var(--black);color:var(--cream)}
+.plan.feat .btn:hover{background:var(--char)}
+
+/* PRINCIPLES (big numbers) */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{padding:50px 40px 50px 0}
+.fact + .fact{padding-left:40px;border-left:1px solid var(--line)}
+.fact .big{font-family:var(--sans);font-weight:500;font-size:clamp(64px,8vw,128px);line-height:.9;letter-spacing:-.06em}
+.fact .big .it{color:var(--acid);letter-spacing:-.02em}
+.fact p{color:var(--cream-2);margin-top:18px;max-width:300px}
+
+/* FAQ */
+.faq{max-width:980px;margin-left:260px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:30px 0;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--acid);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--cream-2);padding:0 60px 32px 0;max-width:780px}
+
+/* CTA */
+.cta{padding:170px 0 120px;text-align:left}
+.cta h2{font-family:var(--sans);font-weight:500;font-size:clamp(60px,11vw,180px);line-height:.88;letter-spacing:-.06em}
+.cta h2 .it{color:var(--acid);letter-spacing:-.02em}
+.cta-row{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:70px;flex-wrap:wrap}
+.cta-row p{max-width:480px;color:var(--cream-2);font-size:19px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:40px 0 50px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:var(--cream-3)}
+footer a:hover{color:var(--cream)}
+.foot-links{display:flex;gap:28px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero h1 .line > span{animation:none;transform:none}
+  .marquee-track{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .pillars,.process{grid-template-columns:1fr 1fr}
+  .pillar:nth-child(2){border-right:0}
+  .pillar:nth-child(3){padding-left:0;border-top:1px solid var(--line)}
+  .pillar:nth-child(4){border-top:1px solid var(--line)}
+  .process{row-gap:50px}
+  .plans{grid-template-columns:1fr}
+  .plan .desc{min-height:0}
+  .faq{margin-left:0}
+  .s-head{grid-template-columns:1fr;gap:18px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 22px}
+  section{padding:100px 0}
+  .nav-links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:18px 22px;border-top:1px solid var(--line)}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .hero{padding-top:140px}
+  .hero-top{flex-direction:column;gap:6px}
+  .hero-bottom{grid-template-columns:1fr;gap:34px}
+  .hero-cta{justify-content:flex-start}
+  .marquee-track span{font-size:30px}
+  .vs{grid-template-columns:1fr}
+  .vs-col{padding:30px 24px}
+  .vs-col + .vs-col{border-left:0;border-top:1px solid var(--line)}
+  .vs-row{grid-template-columns:1fr;gap:4px}
+  .pillars,.process,.facts{grid-template-columns:1fr}
+  .pillar,.pillar + .pillar{padding:34px 0;border-right:0;border-top:1px solid var(--line)}
+  .pillar .num{margin-bottom:24px}
+  .fact,.fact + .fact{padding:36px 0;border-left:0}
+  .fact + .fact{border-top:1px solid var(--line)}
+  .faq summary{font-size:19px}
+  .faq details p{padding-right:0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="The New Agency Model — inicio"><span class="logo-mark">n</span>The New Agency Model</a>
+    <nav class="nav-links" id="links">
+      <a href="#modelo">El modelo</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <a href="#contacto" class="btn btn-acid">Hablemos <span class="arr">↗</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menú</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top mono">
+        <span>Manifiesto / Vol. 01</span>
+        <span>● Aceptando nuevos socios — 2027</span>
+        <span>Estrategia · Creatividad · Performance</span>
+      </div>
+      <h1>
+        <span class="line"><span>La agencia,</span></span>
+        <span class="line"><span><span class="it">reescrita</span> desde</span></span>
+        <span class="line"><span>cero.</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p>Dejamos atrás las horas facturables, los equipos inflados y los reportes que nadie lee. <strong>The New Agency Model</strong> combina talento senior, inteligencia artificial integrada en cada flujo y un esquema de precios ligado a lo que realmente importa: tus resultados.</p>
+        <div class="hero-cta">
+          <a href="#modelo" class="btn btn-ghost">Conoce el modelo</a>
+          <a href="#contacto" class="btn btn-acid">Agenda una sesión <span class="arr">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Menos capas</span><span>Más criterio</span><span>Talento senior</span><span>IA en cada flujo</span><span>Precio por resultado</span><span>Cero relleno</span>
+      <span>Menos capas</span><span>Más criterio</span><span>Talento senior</span><span>IA en cada flujo</span><span>Precio por resultado</span><span>Cero relleno</span>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="wrap">
+      <div class="s-head"><span class="mono">(01) Manifiesto</span><div></div></div>
+      <p class="rv">El modelo de siempre vende <em>horas, juntas y presentaciones</em>. Nosotros vendemos <b>avance</b>. Equipos pequeños que deciden rápido, herramientas que eliminan el trabajo repetitivo y una relación donde ganamos <b>cuando tú ganas</b>.</p>
+    </div>
+  </section>
+
+  <!-- VERSUS -->
+  <section id="modelo">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(02) Antes / Ahora</span>
+        <h2 class="rv">Lo que cambia cuando la agencia <span class="it">se rediseña</span> por dentro.</h2>
+      </div>
+      <div class="vs rv">
+        <div class="vs-col old">
+          <h3>Agencia tradicional <span class="mono">Old model</span></h3>
+          <div class="vs-row"><span class="mono">Equipo</span><div>Pirámide de juniors supervisados por un director que casi no ves.</div></div>
+          <div class="vs-row"><span class="mono">Cobro</span><div>Horas facturables. Más tiempo = más factura.</div></div>
+          <div class="vs-row"><span class="mono">Velocidad</span><div>Semanas de aprobaciones internas antes de mostrar algo.</div></div>
+          <div class="vs-row"><span class="mono">Tecnología</span><div>Procesos manuales y herramientas aisladas.</div></div>
+          <div class="vs-row"><span class="mono">Reportes</span><div>PDFs mensuales con métricas de vanidad.</div></div>
+        </div>
+        <div class="vs-col new">
+          <h3>The New Agency Model <span class="mono">New model</span></h3>
+          <div class="vs-row"><span class="mono">Equipo</span><div>Células senior de 3 a 5 personas que ejecutan, no solo dirigen.</div></div>
+          <div class="vs-row"><span class="mono">Cobro</span><div>Suscripción clara + componente variable por resultados.</div></div>
+          <div class="vs-row"><span class="mono">Velocidad</span><div>Ciclos semanales. Algo tangible cada viernes.</div></div>
+          <div class="vs-row"><span class="mono">Tecnología</span><div>IA integrada en investigación, producción y optimización.</div></div>
+          <div class="vs-row"><span class="mono">Reportes</span><div>Tablero en vivo con los indicadores que mueven tu negocio.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section>
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(03) Pilares</span>
+        <h2 class="rv">Cuatro principios. <span class="it">Ninguna</span> excepción.</h2>
+      </div>
+      <div class="pillars">
+        <article class="pillar rv"><div class="num">i.</div><h3>Células senior</h3><p>Estrategas, creativos y especialistas con experiencia real trabajando directamente en tu cuenta. Sin intermediarios.</p></article>
+        <article class="pillar rv"><div class="num">ii.</div><h3>IA como sistema</h3><p>Automatizamos investigación, variaciones creativas y análisis para dedicar el talento humano a las decisiones que importan.</p></article>
+        <article class="pillar rv"><div class="num">iii.</div><h3>Precio por resultado</h3><p>Una parte de nuestra remuneración depende de metas acordadas juntos. Incentivos alineados desde el día uno.</p></article>
+        <article class="pillar rv"><div class="num">iv.</div><h3>Transparencia total</h3><p>Acceso a nuestros tableros, tareas y aprendizajes. Ves lo mismo que nosotros, en tiempo real.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section>
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(04) Cómo se siente</span>
+        <h2 class="rv">Trabajar con nosotros, <span class="it">en números.</span></h2>
+      </div>
+      <div class="facts">
+        <div class="fact rv"><div class="big">7<span class="it">días</span></div><p>Ciclo de trabajo. Cada semana hay entregables, aprendizajes y una siguiente apuesta.</p></div>
+        <div class="fact rv"><div class="big">3–5</div><p>Personas senior por célula. Suficientes para ejecutar, pocas para moverse rápido.</p></div>
+        <div class="fact rv"><div class="big">1<span class="it">tablero</span></div><p>Una sola fuente de verdad con objetivos, avances y resultados compartidos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="proceso">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(05) Proceso</span>
+        <h2 class="rv">De la primera llamada al primer resultado, <span class="it">sin rodeos.</span></h2>
+      </div>
+      <div class="process">
+        <div class="step rv"><span class="mono">Semana 0</span><h3>Diagnóstico</h3><p>Auditamos tu marca, canales y datos. Definimos juntos las metas que medirán nuestro éxito.</p></div>
+        <div class="step rv"><span class="mono">Semana 1</span><h3>Arquitectura</h3><p>Diseñamos la célula ideal, el stack de herramientas y el plan de experimentos de los primeros 90 días.</p></div>
+        <div class="step rv"><span class="mono">Semanas 2–12</span><h3>Sprints</h3><p>Ciclos semanales de creación, lanzamiento y aprendizaje. Lo que funciona escala; lo que no, se corta.</p></div>
+        <div class="step rv"><span class="mono">Trimestral</span><h3>Recalibración</h3><p>Revisamos resultados, ajustamos metas y redefinimos la apuesta del siguiente trimestre.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="planes">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(06) Formas de trabajar</span>
+        <h2 class="rv">Elige el nivel de <span class="it">compromiso</span> que necesitas hoy.</h2>
+      </div>
+      <div class="plans rv">
+        <article class="plan">
+          <span class="mono">01 — Proyecto</span>
+          <h3>Sprint</h3>
+          <p class="desc">Un reto concreto resuelto en 4 a 6 semanas. Ideal para lanzamientos, rebrandings o validar una idea.</p>
+          <ul><li>Alcance y entregables cerrados</li><li>Célula dedicada durante el sprint</li><li>Reporte final con aprendizajes</li></ul>
+          <a href="#contacto" class="btn btn-ghost">Cotizar sprint <span class="arr">↗</span></a>
+        </article>
+        <article class="plan feat">
+          <span class="mono">02 — Más elegido</span>
+          <h3>Squad</h3>
+          <p class="desc">Tu equipo de marketing senior, por suscripción mensual. Estrategia, creatividad y performance en un solo lugar.</p>
+          <ul><li>Célula senior de 3 a 5 personas</li><li>Ciclos semanales y tablero en vivo</li><li>Componente variable por resultados</li><li>Sin contratos anuales forzosos</li></ul>
+          <a href="#contacto" class="btn">Armar mi squad <span class="arr">↗</span></a>
+        </article>
+        <article class="plan">
+          <span class="mono">03 — Alianza</span>
+          <h3>Partner</h3>
+          <p class="desc">Para marcas que buscan un socio de crecimiento de largo plazo, con metas compartidas y gobierno conjunto.</p>
+          <ul><li>Varias células coordinadas</li><li>Comité estratégico trimestral</li><li>Modelo de ingresos compartidos</li></ul>
+          <a href="#contacto" class="btn btn-ghost">Explorar alianza <span class="arr">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="mono">(07) Preguntas</span>
+        <h2 class="rv">Lo que suelen <span class="it">preguntarnos.</span></h2>
+      </div>
+      <div class="faq">
+        <details><summary>¿Qué significa “precio por resultado”?</summary><p>Tu inversión tiene dos partes: una cuota fija que cubre al equipo y un componente variable que se activa cuando alcanzamos las metas que definimos juntos en el diagnóstico (ventas, leads calificados, retención u otro indicador relevante).</p></details>
+        <details><summary>¿La IA reemplaza a las personas?</summary><p>No. La usamos para eliminar el trabajo repetitivo —investigación, variaciones, análisis— y así dedicar el criterio humano a la estrategia, la creatividad y las decisiones.</p></details>
+        <details><summary>¿Cuánto tardan en arrancar?</summary><p>Normalmente en una semana tenemos el diagnóstico y en la segunda ya hay entregables en marcha.</p></details>
+        <details><summary>¿Trabajan con mi equipo interno?</summary><p>Sí. Nuestras células se integran a tus herramientas y rituales. Muchas marcas nos usan como extensión senior de su propio equipo.</p></details>
+        <details><summary>¿Hay plazo forzoso?</summary><p>En el plan Squad no hay contratos anuales obligatorios. Pedimos un compromiso inicial de 90 días para que el modelo tenga tiempo de demostrar resultados.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <span class="mono muted">(08) Siguiente paso</span>
+      <h2 class="rv" style="margin-top:30px">¿Listo para el <span class="it">nuevo</span> modelo?</h2>
+      <div class="cta-row">
+        <p>Agenda una sesión de 30 minutos. Te contamos cómo funcionaría el modelo para tu marca, sin compromiso y sin presentaciones eternas.</p>
+        <a href="mailto:hola@thenewagencymodel.com?subject=Quiero%20conocer%20el%20modelo" class="btn btn-acid">Agendar sesión <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="y">2026</span> The New Agency Model</span>
+    <div class="foot-links"><a href="#modelo">Modelo</a><a href="#planes">Planes</a><a href="#contacto">Contacto</a></div>
+    <span>Hecho con criterio, no con horas.</span>
+  </div>
+</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  const burger=document.getElementById('burger'),links=document.getElementById('links');
+  burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'Cerrar':'Menú'});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='Menú'}));
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.children.length>1?([...el.parentElement.children].indexOf(el)%4)*80:0)+'ms';io.observe(el)});
+
+  document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
