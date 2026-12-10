@@ -154,6 +154,10 @@ section{position:relative;padding:170px 0}
 .frame{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#0a0a0d,#0a0a0d) padding-box,linear-gradient(135deg,rgba(244,63,94,.75),rgba(217,70,239,.35),rgba(147,51,234,.75)) border-box;transition:box-shadow .5s}
 .frame:hover{box-shadow:0 0 60px -14px rgba(217,70,239,.55)}
 .frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.frame.free{border:0;border-radius:0;background:none;overflow:visible}
+.frame.free:hover{box-shadow:none}
+.frame.free img{aspect-ratio:1689/1500;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.frame.free:hover img{transform:translateY(-6px)}
 .frame.contain{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(#0a0a0d,#0a0a0d) padding-box,linear-gradient(135deg,rgba(244,63,94,.75),rgba(217,70,239,.35),rgba(147,51,234,.75)) border-box}
 .frame.contain .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.9}
 .frame.contain img{position:relative;width:auto;height:92%;aspect-ratio:auto;object-fit:contain}
@@ -464,7 +468,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 44px;font-size:13.5px;col
 
     <div class="courses">
       <article class="course rv">
-        <div class="frame"><img src="assets/cursos/highlevel-mastery.webp" alt="HighLevel Mastery" loading="lazy"></div>
+        <div class="frame free"><img src="assets/cursos/highlevel-mastery.webp?v=2" alt="HighLevel Mastery" loading="lazy"></div>
         <div>
           <div class="meta">Programa estratégico 1 <span>Valor <b>$497 USD</b></span></div>
           <h3 class="h h3">HighLevel Mastery <span class="l">software de ventas &amp; CRM para sistematizar tu agencia</span></h3>
@@ -476,7 +480,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 44px;font-size:13.5px;col
       </article>
 
       <article class="course rv">
-        <div class="frame contain"><div class="bg" style="background-image:url('assets/img/TNAM-BG3-min.jpg')"></div><img src="assets/img/TNAM-TNAM-Roadmap-min.png" alt="eBook The New Agency Model Roadmap" loading="lazy"></div>
+        <div class="frame free"><img src="assets/cursos/roadmap.webp" alt="eBook The New Agency Model Roadmap" loading="lazy"></div>
         <div>
           <div class="meta">Recurso estratégico 2 <span>Valor <b>$100 USD</b></span></div>
           <h3 class="h h3">The New Agency Model: <span class="l">Roadmap</span></h3>
@@ -487,7 +491,7 @@ footer{border-top:1px solid var(--line);padding:80px 0 44px;font-size:13.5px;col
       </article>
 
       <article class="course rv">
-        <div class="frame"><img src="assets/cursos/fundamentos-estrategicos.webp" alt="Fundamentos estratégicos de agencias" loading="lazy"></div>
+        <div class="frame free"><img src="assets/cursos/fundamentos-estrategicos.webp?v=2" alt="Fundamentos estratégicos de agencias" loading="lazy"></div>
         <div>
           <div class="meta">Programa estratégico 3 <span>Valor <b>$497 USD</b></span></div>
           <h3 class="h h3">Fundamentos estratégicos <span class="l">de agencias</span></h3>
