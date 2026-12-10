@@ -8,336 +8,390 @@
 <link rel="icon" href="assets/logo/isotipo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@300;400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Neue Montreal";src:url("assets/fonts/NeueMontreal-Light.otf") format("opentype");font-weight:300;font-display:swap}
-@font-face{font-family:"Neue Montreal";src:url("assets/fonts/NeueMontreal-Bold.otf") format("opentype");font-weight:700;font-display:swap}
-
 :root{
-  --black:#050507;
-  --ink:#0C0B12;
-  --panel:#121019;
-  --line:rgba(255,255,255,.09);
+  --black:#060608;
+  --ink:#0A0A0D;
+  --line:rgba(255,255,255,.07);
+  --line-2:rgba(255,255,255,.12);
   --white:#FFFFFF;
-  --txt:#D9D6E3;
-  --mute:#8F8AA0;
-  --pink:#FF0F5B;
+  --txt:#D4D1DE;
+  --mute:#8E8A9C;
+  --pink:#FF1452;
+  --rose:#E0168F;
   --purple:#A64BE4;
-  --violet:#5B12E8;
+  --violet:#9333EA;
   --mint:#A6E3D3;
-  --grad:linear-gradient(90deg,#FF0F5B 0%,#A64BE4 62%,#A6E3D3 100%);
+  --amber:#FBBF24;
+  --grad:linear-gradient(110deg,#FF1452 0%,#E0168F 38%,#B21FE0 70%,#A6E3D3 120%);
   --grad-btn:linear-gradient(90deg,#FF0F5B 0%,#C33BCB 45%,#A64BE4 78%,#A6E3D3 100%);
-  --head:"Neue Montreal","Helvetica Neue",Arial,sans-serif;
+  --grad-bar:linear-gradient(90deg,#A6E3D3 0%,#A64BE4 50%,#FF1452 100%);
+  --head:"Gantari","Helvetica Neue",Arial,sans-serif;
   --body:"Raleway",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  --max:1240px;
+  --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--txt);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--black);color:var(--txt);font-family:var(--body);font-size:17px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(225,29,72,.16) 0%,rgba(168,85,247,.12) 25%,transparent 60%),
+    radial-gradient(circle at 12% 35%,rgba(217,70,239,.08) 0%,transparent 45%),
+    radial-gradient(circle at 88% 60%,rgba(244,63,94,.08) 0%,transparent 45%),
+    radial-gradient(circle at 50% 100%,rgba(166,75,228,.10) 0%,transparent 55%)}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-::selection{background:var(--purple);color:#fff}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{text-wrap:balance}
+p{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
-section{position:relative;padding:130px 0}
+.narrow{max-width:860px;margin:0 auto}
+section{position:relative;padding:170px 0}
+.divider{border-top:1px solid var(--line)}
 
-/* grain */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* type */
-.h{font-family:var(--head);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:-.025em;line-height:.98}
+/* ---------- type ---------- */
+.h{font-family:var(--head);font-weight:800;color:var(--white);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
 .h .l{font-weight:300}
-.h2{font-size:clamp(36px,4.6vw,68px)}
-.h3{font-size:clamp(26px,2.6vw,38px)}
-.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kick{display:inline-block;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--white)}
-.kick::before{content:"";display:inline-block;vertical-align:-1px;margin-right:12px;width:12px;height:12px;background:var(--grad)}
-.kick .l{font-weight:400;color:var(--mute)}
-.lead{font-size:19px;color:var(--txt);max-width:720px}
+.h2{font-size:clamp(34px,4.6vw,64px)}
+.h3{font-size:clamp(26px,2.8vw,40px)}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.kick{display:inline-block;font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.kick b{color:#fff;font-weight:700}
+.lead{font-size:19px;line-height:1.75;color:var(--txt);font-weight:300;max-width:680px}
+.lead strong{color:#fff;font-weight:600}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
-.s-head{margin-bottom:64px}
-.s-head .kick{margin-bottom:24px}
-.s-head .lead{margin-top:24px}
+.s-head{margin-bottom:110px}
+.s-head .h2{margin-top:26px}
+.s-head .lead{margin-top:30px}
+.hair{display:block;width:72px;height:2px;background:var(--grad);margin:34px auto 0;border-radius:2px}
 
-/* buttons */
-.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:14px 34px;border-radius:6px;font-family:var(--body);font-weight:800;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#fff;cursor:pointer;border:0;text-align:center;transition:transform .25s,box-shadow .25s,background-position .6s}
-.btn small{font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:none;opacity:.85}
-.btn-grad{background:var(--grad-btn);background-size:160% 100%;background-position:0 0;box-shadow:0 18px 50px -18px rgba(255,15,91,.7)}
-.btn-grad:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 22px 60px -16px rgba(166,75,228,.8)}
+/* ---------- buttons ---------- */
+.btn{position:relative;isolation:isolate;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;padding:15px 36px;border-radius:999px;font-family:var(--body);font-weight:800;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#fff;cursor:pointer;border:0;text-align:center;transition:transform .25s,box-shadow .25s,background-position .6s,filter .25s}
+.btn small{font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:none;opacity:.88}
+.btn-grad{background:var(--grad-btn);background-size:160% 100%;background-position:0 0;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset}
+.btn-grad::before{content:"";position:absolute;inset:6px 12%;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,#e11d48,#c026d3,#9333ea);filter:blur(20px);opacity:.55;transition:opacity .3s,filter .3s;pointer-events:none}
+.btn-grad:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn-grad:hover::before{opacity:.85;filter:blur(24px)}
 .btn-line{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
-.btn-line:hover{border-color:#fff;transform:translateY(-2px)}
+.btn-line:hover{border-color:rgba(255,20,82,.7);background:rgba(255,255,255,.06);transform:translateY(-2px)}
 
-/* topbar + nav */
+/* CTA block: bouncing arrow + button + progress */
+.cta{display:flex;flex-direction:column;align-items:center;text-align:center}
+.cta-arrow{width:30px;height:30px;color:var(--pink);margin-bottom:14px;animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+.cta .progress{margin-top:26px;width:min(440px,100%)}
+.cta .seats{margin-top:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+.cta .seats b{color:#fff}
+
+/* progress bar (from original page) */
+.progress{position:relative;height:26px;border-radius:999px;background:rgba(255,255,255,.92);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.progress i{position:absolute;inset:0 auto 0 0;width:0;background:var(--grad-bar);border-radius:999px;transition:width 1.8s cubic-bezier(.2,.8,.2,1) .2s}
+.progress.in i,.rv.in .progress i{width:var(--v,90%)}
+.progress span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+
+/* ---------- topbar + nav ---------- */
 .topbar{position:relative;z-index:61;background:#000;border-bottom:1px solid var(--line);text-align:center;font-size:13px;padding:10px 16px;color:var(--txt)}
-.topbar b{color:var(--white)}
+.topbar b{color:#fff}
 .topbar .g{font-weight:700}
 .nav{position:sticky;top:0;z-index:60;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(5,5,7,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
-.nav .logo img{height:22px;width:auto}
-.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--mute)}
+.nav.scrolled{background:rgba(6,6,8,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.nav .logo img{height:21px;width:auto}
+.nav-links{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--mute)}
+.nav-links a{transition:color .2s}
 .nav-links a:hover{color:#fff}
-.nav .btn{min-height:44px;padding:0 22px;font-size:11px}
-.burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:#fff;width:44px;height:44px;cursor:pointer;font-size:18px}
+.nav .btn{min-height:42px;padding:0 22px;font-size:11px;letter-spacing:.2em}
+.burger{display:none;background:none;border:1px solid var(--line-2);border-radius:8px;color:#fff;width:44px;height:44px;cursor:pointer;font-size:18px}
 
-/* HERO */
-.hero{padding:80px 0 60px;overflow:hidden;text-align:center}
-.hero-bg{position:absolute;inset:-80px 0 0;background:url("assets/img/TNAM-BG1-min.jpg") center top/cover no-repeat;opacity:.9;z-index:-1}
-.hero-grid{display:flex;flex-direction:column;align-items:center}
-.hero-copy{max-width:1020px;display:flex;flex-direction:column;align-items:center}
-.hero .kick{margin-bottom:28px}
-.hero h1{font-size:clamp(34px,4.4vw,64px);line-height:1.02}
-.hero h1 .g{display:inline}
-.hero .sub{margin-top:28px;font-family:var(--head);font-weight:300;font-size:clamp(20px,1.9vw,26px);line-height:1.3;color:var(--white);max-width:640px}
+/* ---------- hero ---------- */
+.hero{padding:110px 0 40px;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:-80px 0 0;background:url("assets/img/TNAM-BG1-min.jpg") center top/cover no-repeat;opacity:.85;z-index:-1}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero h1{margin-top:34px;max-width:1040px;font-size:clamp(36px,4.6vw,66px);line-height:1.02}
+.hero .sub{margin-top:36px;font-family:var(--head);font-weight:300;font-size:clamp(20px,1.9vw,26px);line-height:1.35;color:#fff;max-width:640px}
 .hero .sub b{font-weight:700}
-.chips{display:flex;align-items:center;justify-content:center;gap:12px;margin:36px 0 40px;flex-wrap:wrap}
-.chip{background:var(--grad-btn);background-size:180% 100%;color:#fff;font-family:var(--body);font-weight:800;font-size:16px;padding:12px 26px;min-width:120px;text-align:center}
-.chips .plus{color:#fff;font-size:20px;font-weight:300}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero-media{position:relative;width:100%;max-width:980px;margin-top:56px}
-.hero-media img{display:block;width:100%;height:auto}
-.seat{position:absolute;right:0;bottom:12%;text-align:left;background:rgba(12,11,18,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:10px;padding:18px 22px;min-width:240px}
-.seat .mono{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-.seat .num{font-family:var(--head);font-weight:700;font-size:40px;color:#fff;line-height:1.1}
-.seat .num span{font-weight:300;color:var(--mute)}
-.bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;width:100%;background:var(--grad)}
+.chips{display:flex;align-items:center;justify-content:center;gap:14px;margin:46px 0 64px;flex-wrap:wrap}
+.chip{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:10px 22px;border-radius:999px;border:1px solid transparent;background:linear-gradient(var(--black),var(--black)) padding-box,var(--grad) border-box}
+.chips .plus{color:var(--mute);font-weight:300;font-size:18px}
+.hero-media{width:100%;max-width:920px;margin-top:70px}
+.hero-media img{width:100%;height:auto}
 
-/* logos marquee */
-.logos{padding:46px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);overflow:hidden}
-.logos p{text-align:center;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-bottom:26px;font-weight:600}
+/* ---------- logos ---------- */
+.logos{padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden}
+.logos p{text-align:center;font-family:var(--head);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);margin-bottom:28px;font-weight:600}
 .track{display:flex;gap:28px;width:max-content;animation:slide 70s linear infinite}
-.track img{height:120px;width:auto;opacity:.75;filter:grayscale(1) brightness(1.6);transition:opacity .3s,filter .3s}
+.track img{height:110px;width:auto;opacity:.7;filter:grayscale(1) brightness(1.6);transition:opacity .3s,filter .3s}
 .track img:hover{opacity:1;filter:none}
 .logos:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* exclusive */
-.excl{text-align:center;padding:120px 0 40px}
-.excl .h2{max-width:1000px;margin:22px auto 0}
-.tags{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px}
-.tag{border:1px solid var(--line);padding:12px 22px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.03)}
+/* ---------- exclusive ---------- */
+.excl{text-align:center;padding:170px 0 30px}
+.excl .h2{max-width:960px;margin:26px auto 0}
+.excl .pills{margin-top:44px;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:#fff}
+.excl .pills span{color:var(--pink);margin:0 14px}
 
-/* resource cards */
-.stage{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-.stage .n{font-family:var(--head);font-weight:700;font-size:15px;color:#fff;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--grad)}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:56px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));margin-bottom:28px;position:relative;overflow:hidden}
-.res.flip .res-media{order:-1}
-.res-media img{width:100%;border-radius:12px}
-.res .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:16px}
-.res .h3{margin-bottom:10px}
-.value{display:inline-flex;align-items:baseline;gap:8px;margin:14px 0 20px;font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.value b{font-family:var(--head);font-size:26px;letter-spacing:-.01em;color:#fff}
-.res p{margin-bottom:14px}
-.res strong{color:#fff}
-.checks{list-style:none;margin:20px 0 6px}
-.checks li{position:relative;padding:10px 0 10px 32px;border-top:1px solid var(--line)}
-.checks li::before{content:"";position:absolute;left:0;top:17px;width:14px;height:14px;background:var(--grad);border-radius:3px}
-.checks li b{color:#fff}
+/* ---------- step header ---------- */
+.step{display:inline-flex;align-items:center;gap:14px;font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.step em{font-style:normal;font-weight:800;font-size:15px;letter-spacing:.05em;color:#fff;border:1px solid transparent;border-radius:999px;padding:6px 14px;background:linear-gradient(var(--black),var(--black)) padding-box,var(--grad) border-box}
 
-/* syllabus accordions */
-details.syl{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.25)}
-details.syl summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:700;font-size:14px;letter-spacing:.06em;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px}
-details.syl summary::-webkit-details-marker{display:none}
-details.syl summary::after{content:"+";font-size:22px;font-weight:300;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .3s}
-details.syl[open] summary::after{transform:rotate(45deg)}
-.syl-body{padding:4px 20px 18px;max-height:420px;overflow:auto}
-.syl-body h5{font-family:var(--head);font-weight:700;text-transform:uppercase;color:#fff;font-size:14px;letter-spacing:.04em;margin:18px 0 6px}
-.syl-body ol{list-style:none}
-.syl-body li{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
-.syl-body li span:last-child{color:var(--mute);white-space:nowrap;font-size:13px}
-.syl-body::-webkit-scrollbar{width:6px}
-.syl-body::-webkit-scrollbar-thumb{background:var(--purple);border-radius:6px}
+/* ---------- course rows (linear) ---------- */
+.courses{display:grid;gap:150px}
+.course{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:start}
+.frame{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid transparent;background:linear-gradient(#0a0a0d,#0a0a0d) padding-box,linear-gradient(135deg,rgba(244,63,94,.75),rgba(217,70,239,.35),rgba(147,51,234,.75)) border-box;transition:box-shadow .5s}
+.frame:hover{box-shadow:0 0 60px -14px rgba(217,70,239,.55)}
+.frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.frame.contain{display:grid;place-items:center;aspect-ratio:16/9;background:linear-gradient(#0a0a0d,#0a0a0d) padding-box,linear-gradient(135deg,rgba(244,63,94,.75),rgba(217,70,239,.35),rgba(147,51,234,.75)) border-box}
+.frame.contain .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.9}
+.frame.contain img{position:relative;width:auto;height:92%;aspect-ratio:auto;object-fit:contain}
+@media (min-width:1025px){.course > .frame{position:sticky;top:110px}}
+.course .meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-family:var(--head);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.course .meta b{color:#fff;font-weight:800;letter-spacing:.06em;font-size:14px}
+.course .h3{margin-top:18px}
+.course .desc{margin-top:22px;font-weight:300;font-size:17.5px}
+.course .desc + .desc{margin-top:14px}
+.course .desc strong{color:#fff;font-weight:600}
+.course .quote{margin-top:24px;font-family:var(--head);font-weight:300;font-size:21px;line-height:1.35;color:#fff}
+.course .quote b{font-weight:700}
+.plain{list-style:none;margin-top:24px}
+.plain li{padding:14px 0;border-top:1px solid var(--line);font-size:16px;font-weight:300}
+.plain li:last-child{border-bottom:1px solid var(--line)}
+.plain li b{color:#fff;font-weight:600}
 
-/* toolkit */
-.toolkit{background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tk{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--black);display:flex;flex-direction:column}
-.tk-media{height:240px;position:relative;overflow:hidden;background-size:cover;background-position:center}
-.tk-media img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;max-width:none}
-.tk-body{padding:30px 28px 30px;display:flex;flex-direction:column;flex:1}
-.tk-body .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:12px}
-.tk-body .h{font-size:24px;margin-bottom:6px}
-.tk-body .value{margin:10px 0 14px}
-.tk-body .value b{font-size:22px}
-.tk-body p{font-size:15.5px}
-.tk-body ul{list-style:none;margin-top:16px}
-.tk-body ul li{font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
-.tk-body ul li b{color:#fff}
-.tk-body details.syl{margin-top:auto;padding-top:0}
-.tk-body .spacer{flex:1;min-height:18px}
+/* ---------- disclosure (previous version) ---------- */
+.disc{margin-top:34px}
+.disc-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;color:var(--txt);font-family:var(--head);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;transition:color .2s;padding:4px 0}
+.disc-btn:hover{color:#fff}
+.disc-btn svg{width:18px;height:18px;color:var(--pink);transition:transform .3s;animation:bounce 1.8s ease-in-out infinite}
+.disc-btn[aria-expanded="true"] svg{transform:rotate(180deg);animation:none}
+.disc-panel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s ease,opacity .4s ease,margin .4s ease}
+.disc-panel.open{grid-template-rows:1fr;opacity:1;margin-top:26px}
+.disc-panel > div{overflow:hidden}
+.tl{list-style:none;position:relative;margin-left:8px;padding-left:26px;border-left:1px solid rgba(255,255,255,.1);display:grid;gap:12px}
+.tl > li{position:relative;border-radius:16px;background:rgba(255,255,255,.025);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;padding:18px 22px;transition:background .25s,box-shadow .25s}
+.tl > li:hover{background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(244,63,94,.28) inset}
+.tl > li::before{content:"";position:absolute;left:-33px;top:26px;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#f43f5e,#9333ea);box-shadow:0 0 0 4px var(--black)}
+.tl .row{display:flex;gap:16px;align-items:baseline}
+.tl .n{font-family:var(--head);font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.tl .t{font-family:var(--head);font-weight:700;color:#fff;font-size:17px;line-height:1.35}
+.tl .t i{font-style:normal;color:var(--amber);font-size:12px;letter-spacing:.14em;margin-left:8px;font-weight:700;white-space:nowrap}
+.tl .x{margin-top:6px;font-size:15px;font-weight:300;line-height:1.65}
+.tl .v{list-style:none;margin-top:10px;display:grid;gap:7px}
+.tl .v li{display:flex;gap:10px;align-items:baseline;font-size:15px;font-weight:300}
+.tl .v li svg{flex:none;width:11px;height:11px;color:var(--pink);transform:translateY(1px)}
+.tl .v li span.d{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-/* program flagship */
-.flag-note{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:30px 34px;border-radius:14px;background:linear-gradient(90deg,rgba(255,15,91,.16),rgba(166,75,228,.14) 60%,rgba(166,227,211,.08));border:1px solid rgba(255,255,255,.12);margin-bottom:56px}
-.flag-note .big{font-family:var(--head);font-weight:700;font-size:56px;line-height:1;color:#fff}
-.flag-note p{color:#fff}
-.flag-note p b{display:block;font-family:var(--head);text-transform:uppercase;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
-.mods{display:grid;gap:18px}
-.mod{display:grid;grid-template-columns:150px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));transition:border-color .3s}
-.mod:hover{border-color:rgba(166,75,228,.5)}
-.mod.special{border-color:rgba(255,15,91,.45);background:linear-gradient(120deg,rgba(255,15,91,.12),rgba(91,18,232,.12))}
-.mod-side{padding:30px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.mod-side .no{font-family:var(--head);font-weight:700;font-size:64px;line-height:.9}
-.mod-side .lbl{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.mod-side .date{font-size:13px;font-weight:700;color:#fff;line-height:1.35}
-.mod-main{padding:30px 36px}
-.mod-main .h{font-size:clamp(28px,2.8vw,40px)}
-.mod-main .tagline{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:10px 0 16px}
-.mod-main > p{max-width:820px}
-.mod-ben{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-.mod-ben div{padding:18px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14.5px}
-.mod-ben b{display:block;color:#fff;font-size:15px;margin-bottom:6px;line-height:1.3}
-.mod details.syl .syl-body{max-height:none}
-.topic{padding:14px 0;border-top:1px solid var(--line)}
-.topic b{color:#fff;display:block;margin-bottom:4px}
-.topic b em{font-style:normal;color:var(--pink);margin-left:6px}
-.topic p{font-size:14.5px}
-.mod .closing{margin-top:18px;font-family:var(--head);font-weight:300;font-size:19px;color:#fff;line-height:1.35}
+/* ---------- info blocks (distinct from modules) ---------- */
+.info{display:flex;gap:20px;align-items:flex-start;padding:22px 26px;border-radius:16px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.045);transition:box-shadow .3s}
+.info:hover{box-shadow:0 0 44px -14px rgba(251,191,36,.45)}
+.info .tag{flex:none;background:var(--amber);color:#111;border-radius:999px;padding:5px 12px;font-family:var(--head);font-weight:800;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.info p{font-size:15.5px;color:#f4ead2;font-weight:300}
+.info p b{font-family:var(--head);font-weight:700;color:#fcd34d;letter-spacing:.02em}
+
+/* ---------- toolkit band ---------- */
+.band{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.2));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ---------- modules ---------- */
+.prog-intro .info{max-width:820px;margin:0 auto}
+.mods{margin-top:120px;border-top:1px solid var(--line)}
+.mod{padding:110px 0;border-bottom:1px solid var(--line)}
+.mod .info{margin-bottom:54px}
+.mod-head{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.mod-no{font-family:var(--head);font-weight:800;font-size:clamp(64px,8vw,104px);line-height:.85;font-variant-numeric:tabular-nums}
+.badge{width:76px;height:76px;flex:none;border-radius:22px;display:grid;place-items:center;border:1.5px solid transparent;background:linear-gradient(#0d0b14,#0d0b14) padding-box,var(--grad) border-box;box-shadow:0 18px 50px -20px rgba(178,31,224,.65)}
+.badge svg{width:40px;height:40px}
+.mod-when{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);line-height:1.7;font-weight:600}
+.mod-when b{color:#fff;font-weight:600;display:block}
+.mod h3{margin-top:36px;font-size:clamp(40px,5.6vw,76px);line-height:.96}
+.mod .sub{margin-top:16px;font-family:var(--head);font-weight:700;font-size:clamp(16px,1.6vw,21px);letter-spacing:.04em;text-transform:uppercase}
+.mod .hook{margin-top:40px;font-family:var(--head);font-weight:500;font-size:clamp(21px,2vw,27px);line-height:1.38;color:#fff;max-width:900px}
+.mod .body{margin-top:24px;max-width:780px;font-weight:300;white-space:pre-line}
+.bens{margin-top:48px;max-width:900px;display:grid;gap:0}
+.bens h4{font-family:var(--head);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:12px}
+.ben{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:20px 0;border-top:1px solid var(--line)}
+.ben:last-child{border-bottom:1px solid var(--line)}
+.ben b{font-family:var(--head);font-weight:700;color:#fff;font-size:18px;line-height:1.3}
+.ben span{font-weight:300;font-size:16px}
+.mod .closing{margin-top:40px;font-family:var(--head);font-weight:300;font-size:22px;line-height:1.4;color:#fff;max-width:820px}
 .mod .closing b{font-weight:700}
-.qa{margin-top:28px;text-align:center;font-weight:700;letter-spacing:.24em;text-transform:uppercase;font-size:13px;color:#fff}
-.ethic{margin-top:18px;padding:16px 18px;border-left:2px solid var(--pink);background:rgba(255,15,91,.06);font-size:14px}
+.ethic{margin-top:22px}
+.mod.special{position:relative}
+.mod.special::before{content:"";position:absolute;inset:40px -40px;border-radius:28px;background:radial-gradient(ellipse at 20% 0%,rgba(255,20,82,.14),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(147,51,234,.16),transparent 60%);z-index:-1}
+.qa{margin-top:70px;text-align:center;font-family:var(--head);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(15px,1.5vw,19px)}
 
-/* two paths */
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.path{padding:44px 40px;border-radius:16px;border:1px solid var(--line);display:flex;gap:26px;align-items:flex-start}
-.path img{width:84px;flex:none}
-.path .lbl{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:10px}
-.path p{font-family:var(--head);font-size:26px;line-height:1.2;color:#fff;font-weight:300}
-.path.bad img{filter:grayscale(1);opacity:.45}
-.path.bad p{color:var(--mute)}
-.path.good{border-color:rgba(166,75,228,.6);background:linear-gradient(135deg,rgba(255,15,91,.14),rgba(91,18,232,.14))}
-.path.good p{font-weight:700}
+/* ---------- two paths (original design) ---------- */
+.paths-sec{padding:170px 0;overflow:hidden;text-align:center}
+.paths-bg{position:absolute;inset:0;background:url("assets/img/TNAM-BG-Caminos.jpg") center/cover no-repeat;opacity:.55;z-index:-1}
+.paths-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--black) 0%,rgba(6,6,8,.35) 22%,rgba(6,6,8,.35) 78%,var(--black) 100%)}
+.paths-title{display:inline-block;padding:22px 40px;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);font-family:var(--head);font-weight:300;font-size:clamp(32px,4vw,56px);text-transform:uppercase;color:#fff;letter-spacing:.01em;line-height:1}
+.paths-title b{font-weight:700;color:var(--pink)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:860px;margin:90px auto 0}
+.path img{width:104px;height:auto;margin:0 auto 26px}
+.path h3{font-family:var(--head);font-weight:800;color:#fff;font-size:24px;letter-spacing:.02em;text-transform:uppercase}
+.path p{margin:12px auto 0;max-width:300px;font-size:16.5px;font-weight:300;color:#fff}
+.path p b{font-weight:700}
+.solo{margin-top:130px}
+.solo .h{font-size:clamp(46px,7vw,104px);font-weight:300}
+.solo .h b{font-weight:800}
+.solo p{margin-top:22px;font-family:var(--head);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-size:clamp(13px,1.3vw,17px)}
+.solo p b{color:var(--pink);font-weight:800}
+.solo .progress{max-width:720px;margin:50px auto 0;height:30px}
+.solo .close{margin-top:22px;font-family:var(--head);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:var(--txt)}
 
-/* access */
+/* ---------- access ---------- */
 .access{overflow:hidden}
-.access-bg{position:absolute;inset:0;background:url("assets/img/TNAM-BG3-min.jpg") center/cover no-repeat;opacity:.8;z-index:-1}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-.plan{border-radius:18px;padding:44px 40px;border:1px solid var(--line);background:rgba(12,11,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column}
-.plan.free{border:1px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--grad) border-box;box-shadow:0 30px 90px -30px rgba(166,75,228,.6)}
-.plan .lbl{display:inline-block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:#fff;padding:7px 12px;border-radius:4px;background:rgba(255,255,255,.08);margin-bottom:22px;align-self:flex-start}
-.plan.free .lbl{background:var(--grad-btn)}
-.plan .price{font-family:var(--head);font-weight:700;color:#fff;font-size:clamp(46px,5vw,68px);line-height:1;letter-spacing:-.03em}
-.plan .price small{font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.08em;color:var(--mute);display:block;margin-top:10px;text-transform:uppercase}
-.plan .checks{margin:28px 0 30px;flex:1}
+.access-bg{position:absolute;inset:0;background:url("assets/img/TNAM-BG3-min.jpg") center/cover no-repeat;opacity:.6;z-index:-1}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.plan{border-radius:22px;padding:52px 46px;border:1px solid var(--line-2);background:rgba(10,10,13,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column}
+.plan.free{border:1.5px solid transparent;background:linear-gradient(rgba(12,10,18,.96),rgba(12,10,18,.96)) padding-box,var(--grad) border-box;box-shadow:0 40px 100px -40px rgba(178,31,224,.6)}
+.plan .lbl{font-family:var(--head);font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--mute);margin-bottom:26px}
+.plan.free .lbl{color:#fff}
+.plan .price{font-family:var(--head);font-weight:800;color:#fff;font-size:clamp(46px,5vw,66px);line-height:1;letter-spacing:-.02em}
+.plan .price small{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--mute);display:block;margin-top:14px}
+.plan .plain{margin:34px 0 40px;flex:1}
+.plan .plain li{font-size:15.5px}
 .plan .btn{width:100%}
-.plan .note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+.plan .note{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
+.why{margin:90px auto 0;max-width:880px}
+.why .info{display:block;padding:40px 44px}
+.why .info .tag{display:inline-block;margin-bottom:22px}
+.why h3{font-family:var(--head);font-weight:800;text-transform:uppercase;color:#fff;font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin-bottom:18px}
+.why p{margin-bottom:14px;color:var(--txt);font-size:16.5px}
+.why p b{color:#fff;font-family:var(--body);font-weight:600;letter-spacing:0}
 
-.why{margin-top:60px;display:grid;grid-template-columns:auto 1fr;gap:40px;padding:44px;border-radius:18px;border:1px solid var(--line);background:rgba(5,5,7,.7)}
-.why .stop{font-family:var(--head);font-weight:700;font-size:64px;color:#fff;line-height:1;text-transform:uppercase}
-.why .stop span{display:block;font-size:44px}
-.why h3{font-family:var(--head);font-weight:700;text-transform:uppercase;color:#fff;font-size:24px;line-height:1.15;margin-bottom:14px}
-.why p{margin-bottom:12px}
-.why p b{color:#fff}
+/* ---------- summary (vertical) ---------- */
+.sum{max-width:940px;margin:0 auto;display:grid;gap:26px}
+.sum-block{display:grid;grid-template-columns:88px 1fr;gap:30px;padding:40px 44px;border-radius:22px;background:rgba(255,255,255,.022);box-shadow:0 0 0 1px var(--line) inset;position:relative;overflow:hidden}
+.sum-block::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc,var(--pink))}
+.sum-block .no{font-family:var(--head);font-weight:800;font-size:56px;line-height:.9;color:var(--acc,var(--pink))}
+.sum-block h3{font-family:var(--head);font-weight:800;text-transform:uppercase;color:#fff;font-size:24px;line-height:1.15}
+.sum-block .when{margin-top:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.sum-rows{margin-top:22px}
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.sum-row b{color:#fff;font-weight:600;font-size:16px}
+.sum-row .d{display:block;color:var(--mute);font-size:14px;font-weight:300}
+.sum-row .v{white-space:nowrap;color:#fff;font-family:var(--head);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.total{max-width:940px;margin:44px auto 0;text-align:center;padding:64px 40px;border-radius:24px;border:1.5px solid transparent;background:linear-gradient(rgba(12,10,18,.94),rgba(12,10,18,.94)) padding-box,var(--grad) border-box}
+.total .was{font-family:var(--head);font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--txt)}
+.total .was s{margin-left:10px;font-size:22px;font-weight:800;letter-spacing:0;color:#fff;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.total .now{margin:18px 0 40px;font-family:var(--head);font-weight:800;font-size:clamp(52px,7vw,96px);line-height:1;text-transform:uppercase}
+.fine{margin:30px auto 0;max-width:720px;font-size:14px;color:var(--mute);text-align:center;font-weight:300}
+.fine a{color:#fff}
 
-/* summary */
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.sum-col{border:1px solid var(--line);border-radius:16px;padding:32px 28px;background:rgba(255,255,255,.02)}
-.sum-col h4{font-family:var(--head);text-transform:uppercase;color:#fff;font-weight:700;font-size:19px;line-height:1.15;margin-bottom:6px}
-.sum-col .when{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:18px}
-.sum-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
-.sum-row b{color:#fff;display:block;font-size:14.5px}
-.sum-row span.v{white-space:nowrap;color:#fff;font-weight:700;font-size:13.5px}
-.sum-row .d{color:var(--mute);font-size:13px}
-.total{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px 44px;border-radius:18px;background:linear-gradient(90deg,rgba(255,15,91,.2),rgba(166,75,228,.2) 60%,rgba(166,227,211,.12));border:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
-.total .was{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--txt)}
-.total .was s{font-family:var(--head);font-size:40px;letter-spacing:-.02em;color:#fff;display:block;text-decoration-color:var(--pink);text-decoration-thickness:3px}
-.total .now{font-family:var(--head);font-weight:700;font-size:clamp(48px,6vw,84px);line-height:1;color:#fff;text-transform:uppercase}
-.fine{margin-top:18px;font-size:14px;color:var(--mute);text-align:center}
+/* ---------- guarantee ---------- */
+.guar{display:grid;grid-template-columns:.75fr 1.25fr;gap:80px;align-items:center}
+.seal{aspect-ratio:1;max-width:340px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#0d0b14 64%,transparent 65%),var(--grad);padding:40px;box-shadow:0 40px 120px -40px rgba(178,31,224,.6)}
+.seal div{font-family:var(--head);color:#fff;text-transform:uppercase;line-height:1}
+.seal .p{font-size:84px;font-weight:800;letter-spacing:-.03em}
+.seal .t{font-size:16px;letter-spacing:.26em;margin-top:12px;font-weight:300}
+.guar .h2{margin:24px 0 32px;font-size:clamp(30px,3.4vw,48px)}
+.guar p{margin-bottom:18px;font-weight:300}
+.guar p b{color:#fff;font-weight:600}
 
-/* guarantee */
-.guar{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
-.seal{aspect-ratio:1;max-width:380px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 50%,#0C0B12 58%,transparent 59%),var(--grad);padding:40px}
-.seal div{font-family:var(--head);font-weight:700;color:#fff;text-transform:uppercase;line-height:1}
-.seal .p{font-size:88px;letter-spacing:-.04em}
-.seal .t{font-size:18px;letter-spacing:.2em;margin-top:10px;font-weight:300}
-.guar p{margin-bottom:16px}
-.guar p b{color:#fff}
-
-/* instructor */
-.inst{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+/* ---------- instructor ---------- */
+.inst{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
 .inst-media{position:relative}
-.inst-media::before{content:"";position:absolute;inset:10% 0 0;background:var(--grad);opacity:.35;filter:blur(80px);border-radius:50%}
-.inst-media img{position:relative;display:block;width:100%;max-width:480px;margin:0 auto}
-.inst .role{font-size:13px;letter-spacing:.28em;text-transform:uppercase;font-weight:700;margin:12px 0 26px}
-.inst p{margin-bottom:16px}
-.courses{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.course{padding:24px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
-.course h4{font-family:var(--head);font-weight:700;color:#fff;text-transform:uppercase;font-size:19px;margin-bottom:8px}
-.course p{font-size:14.5px;margin:0}
-.stat{display:flex;align-items:baseline;gap:16px;margin-top:30px;flex-wrap:wrap}
-.stat b{font-family:var(--head);font-weight:700;font-size:64px;line-height:1;letter-spacing:-.03em}
-.stat span{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#fff}
-.exp{margin-top:90px;display:grid;grid-template-columns:1fr 1fr;gap:60px;padding-top:60px;border-top:1px solid var(--line)}
-.exp .h3{margin-bottom:0}
-.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.inst-media::before{content:"";position:absolute;inset:12% 4% 0;background:var(--grad);opacity:.32;filter:blur(90px);border-radius:50%}
+.inst-media img{position:relative;width:100%;max-width:460px;margin:0 auto}
+.inst .role{font-family:var(--head);font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;margin:16px 0 30px}
+.inst p{margin-bottom:18px;font-weight:300}
+.inst-courses{margin-top:34px}
+.inst-courses div{padding:20px 0;border-top:1px solid var(--line)}
+.inst-courses div:last-child{border-bottom:1px solid var(--line)}
+.inst-courses h4{font-family:var(--head);font-weight:800;color:#fff;text-transform:uppercase;font-size:18px;margin-bottom:6px}
+.inst-courses p{font-size:15.5px;margin:0}
+.stat{display:flex;align-items:baseline;gap:18px;margin-top:36px;flex-wrap:wrap}
+.stat b{font-family:var(--head);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.02em}
+.stat span{font-family:var(--head);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#fff}
+.exp{margin:150px auto 0;max-width:860px;text-align:center}
+.exp .h3{line-height:1.1}
+.exp p{margin:30px auto 0;max-width:720px;font-weight:300}
+.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
 
-/* final CTA */
-.final{text-align:center;overflow:hidden;padding:160px 0}
-.final-bg{position:absolute;inset:0;background:url("assets/img/TNAM-BG2-min.jpg") center/cover no-repeat;opacity:.9;z-index:-1}
-.final .iso{width:74px;margin:0 auto 34px}
-.final .h{font-size:clamp(44px,6.4vw,104px)}
-.final .lead{margin:28px auto 40px}
-.final .close{display:inline-block;margin-top:26px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+/* ---------- final ---------- */
+.final{text-align:center;overflow:hidden;padding:190px 0}
+.final-bg{position:absolute;inset:0;background:url("assets/img/TNAM-BG2-min.jpg") center/cover no-repeat;opacity:.75;z-index:-1}
+.final .iso{width:66px;margin:0 auto 40px}
+.final .h{font-size:clamp(44px,6.4vw,100px)}
+.final .lead{margin:32px auto 60px}
 
-/* footer */
-footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;color:var(--mute)}
-.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px}
-.foot-top img{height:22px;width:auto;margin-bottom:16px}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:80px 0 44px;font-size:13.5px;color:var(--mute)}
+.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:44px}
+.foot-top img{height:21px;width:auto;margin-bottom:16px}
 .foot-links{display:flex;gap:26px;flex-wrap:wrap}
 .foot-links a:hover{color:#fff}
-.legal{border-top:1px solid var(--line);padding-top:30px;display:grid;gap:12px;font-size:12.5px;line-height:1.6}
+.legal{border-top:1px solid var(--line);padding-top:30px;display:grid;gap:12px;font-size:12.5px;line-height:1.65}
 .legal details summary{cursor:pointer;color:var(--txt);font-weight:600}
 .legal details p{margin-top:10px}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.track{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.track,.cta-arrow,.disc-btn svg{animation:none}.progress i{transition:none}}
 
-/* responsive */
-@media (max-width:1080px){
-  .hero-grid,.res,.inst,.guar,.exp{grid-template-columns:1fr}
-  .res.flip .res-media{order:0}
-  .tk-grid,.sum{grid-template-columns:1fr}
-  .mod-ben{grid-template-columns:1fr}
-  .nav-links{gap:22px}
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .course,.inst,.guar{grid-template-columns:1fr;gap:48px}
+  .guar .seal{margin:0 auto}
+  .ben{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:860px){
-  .nav-links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line)}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--black);border-bottom:1px solid var(--line)}
   .nav-links.open{display:flex}
   .nav-links a{padding:16px 24px;border-top:1px solid var(--line);color:#fff}
   .nav .btn{display:none}
   .burger{display:block}
-  .paths,.plans{grid-template-columns:1fr}
-  .mod{grid-template-columns:1fr}
-  .mod-side{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:20px 24px}
-  .mod-side .no{font-size:44px}
-  .why{grid-template-columns:1fr;gap:20px}
+  .plans,.paths{grid-template-columns:1fr}
+  .paths{gap:56px}
 }
 @media (max-width:640px){
-  .wrap{padding:0 20px}
-  section{padding:90px 0}
-  .hero{padding:40px 0 40px}
-  .hero-media{margin-top:36px}
-  .seat{position:relative;right:auto;bottom:auto;margin:-10px auto 0;display:inline-block}
-  .seat{left:10px;bottom:10px;min-width:0}
-  .chip{min-width:0;padding:10px 16px;font-size:14px}
-  .res{padding:28px 22px;gap:30px}
-  .mod-main{padding:24px 22px}
-  .path{flex-direction:column;padding:30px 26px}
-  .plan{padding:34px 26px}
-  .why{padding:30px 24px}
-  .total{padding:30px 24px}
-  .courses{grid-template-columns:1fr}
-  .flag-note{grid-template-columns:1fr;gap:12px}
-  .btn{letter-spacing:.18em;padding:14px 22px}
-  .track img{height:96px}
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  section{padding:110px 0}
+  .s-head{margin-bottom:70px}
+  .hero{padding:64px 0 20px}
+  .hero-media{margin-top:50px}
+  .chips{gap:8px;margin:36px 0 48px}
+  .chip{font-size:13px;padding:8px 16px}
+  .courses{gap:100px}
+  .mods{margin-top:80px}
+  .mod{padding:80px 0}
+  .badge{width:60px;height:60px;border-radius:18px}
+  .badge svg{width:32px;height:32px}
+  .info{flex-direction:column;gap:12px;padding:20px}
+  .tl{padding-left:20px;margin-left:10px}
+  .tl > li{padding:16px 16px}
+  .tl > li::before{left:-27px}
+  .tl .v li{flex-wrap:wrap}
+  .paths-sec{padding:110px 0}
+  .paths-title{padding:18px 10px}
+  .solo{margin-top:90px}
+  .plan{padding:40px 26px}
+  .why .info{padding:30px 24px}
+  .sum-block{grid-template-columns:1fr;gap:8px;padding:30px 24px}
+  .sum-block .no{font-size:42px}
+  .total{padding:48px 22px}
+  .btn{letter-spacing:.16em;padding:14px 24px}
+  .track img{height:90px}
   .topbar{font-size:12px}
+  .final{padding:130px 0}
 }
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF1452"/><stop offset=".55" stop-color="#B21FE0"/><stop offset="1" stop-color="#A6E3D3"/></linearGradient>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevs" viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
 <div class="topbar"><b>35 de 35</b> agencias inscritas actualmente en tercera generación 🔥 <span class="g">Programa guiado 100% en vivo</span></div>
 
@@ -360,25 +414,17 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 <!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <span class="kick">Exclusivo para agencias digitales</span>
-      <h1 class="h">El programa <span class="l">definitivo que transforma</span> traffickers y agencias digitales <span class="l">en máquinas de rentabilidad que suman</span> <span class="g">+$15,000 USD mensuales</span> <span class="l">en tiempo récord.</span></h1>
-      <p class="sub"><b>Elévate a la posición de dominación en tu nicho</b> y genera ganancias sin depender de ti.</p>
-      <div class="chips"><span class="chip">I.A.</span><span class="plus">+</span><span class="chip">Automation</span><span class="plus">+</span><span class="chip">Authority</span></div>
-      <div class="hero-cta">
-        <a href="#acceso" class="btn btn-grad">Es ideal para mí · Quiero aplicar<small>Agencias inscritas (35 de 35)</small></a>
-        <a href="#programa" class="btn btn-line">Conoce el programa</a>
-      </div>
+  <div class="wrap">
+    <span class="kick">Exclusivo para <b>agencias digitales</b></span>
+    <h1 class="h">El programa <span class="l">definitivo que transforma</span> traffickers y agencias digitales <span class="l">en máquinas de rentabilidad que suman</span> <span class="g">+$15,000 USD mensuales</span> <span class="l">en tiempo récord.</span></h1>
+    <p class="sub"><b>Elévate a la posición de dominación en tu nicho</b> y genera ganancias sin depender de ti.</p>
+    <div class="chips"><span class="chip">I.A.</span><span class="plus">+</span><span class="chip">Automation</span><span class="plus">+</span><span class="chip">Authority</span></div>
+    <div class="cta">
+      <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+      <a href="#acceso" class="btn btn-grad">Es ideal para mí · Quiero aplicar<small>Agencias inscritas (35 de 35)</small></a>
+      <div class="progress" role="img" aria-label="Próximo cierre de puertas: 90%"><i></i><span>Próximo cierre de puertas…</span></div>
     </div>
-    <div class="hero-media">
-      <img src="assets/img/hero-island.webp" alt="Isla flotante con una ciudad de negocios conectada por una red digital">
-      <div class="seat">
-        <div class="mono">Limitado a solo</div>
-        <div class="num">35 <span>agencias</span></div>
-        <div class="bar"><i></i></div>
-      </div>
-    </div>
+    <div class="hero-media"><img src="assets/img/hero-island.webp" alt="Isla flotante con una ciudad de negocios conectada por una red digital"></div>
   </div>
 </section>
 
@@ -393,143 +439,145 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
   <div class="wrap">
     <span class="kick">Este no es el típico curso genérico para “consultores, coaches y agencias”</span>
     <h2 class="h h2 rv"><span class="l">Programa exclusivo para</span> media buyers <span class="l">y</span> <span class="g">agencias digitales</span></h2>
-    <div class="tags rv"><span class="tag">Prospección</span><span class="tag">Inteligencia artificial</span><span class="tag">Paid media</span></div>
+    <p class="pills rv">Prospección<span>·</span>Inteligencia artificial<span>·</span>Paid media</p>
   </div>
 </section>
 
-<!-- INSTANT RESOURCES -->
-<section id="recursos" style="padding-top:90px">
+<!-- STEP 1: INSTANT RESOURCES -->
+<section id="recursos">
   <div class="wrap">
     <div class="s-head center">
-      <span class="kick">Paso 01 <span class="l">· Acceso instantáneo</span></span>
-      <h2 class="h h2 rv" style="margin-top:22px">Programas y recursos <span class="l">de</span> <span class="g">acceso instantáneo</span></h2>
+      <span class="step"><em>01</em> Acceso instantáneo</span>
+      <h2 class="h h2 rv">Programas y recursos <span class="l">de</span> <span class="g">acceso instantáneo</span></h2>
       <p class="lead rv">Al registrarte, estos recursos transformadores llegarán a tu email en segundos.</p>
     </div>
 
-    <article class="res rv">
-      <div>
-        <div class="eyebrow">Programa estratégico 1</div>
-        <h3 class="h h3">HighLevel Mastery <span class="l">software de ventas &amp; CRM para sistematizar tu agencia</span></h3>
-        <div class="value">Valor <b>$497 USD</b></div>
-        <p><strong>Más de 50 videotutoriales actualizados</strong>, paso a paso, con todas las funcionalidades que necesitas dominar para convertir HighLevel en tu máquina de adquisición y retención de clientes.</p>
-        <p>Incluye asistentes IA especializados en el software: resuelve cualquier duda de implementación sin costo y 24/7.</p>
-        <p style="font-family:var(--head);color:#fff;font-size:19px;line-height:1.35;margin-top:18px">Literalmente hoy mismo… <b>tú y tu agencia podrán convertirse en maestros de la automatización de marketing.</b></p>
-        <details class="syl"><summary>Ver temario completo (50+ videos)</summary><div class="syl-body" id="syl-hl"></div></details>
-      </div>
-      <div class="res-media"><img src="assets/img/TNAM-AI-min.png" alt="Inteligencia artificial aplicada a la automatización de agencias"></div>
-    </article>
+    <div class="courses">
+      <article class="course rv">
+        <div class="frame"><img src="assets/cursos/highlevel-mastery.webp" alt="HighLevel Mastery" loading="lazy"></div>
+        <div>
+          <div class="meta">Programa estratégico 1 <span>Valor <b>$497 USD</b></span></div>
+          <h3 class="h h3">HighLevel Mastery <span class="l">software de ventas &amp; CRM para sistematizar tu agencia</span></h3>
+          <p class="desc"><strong>Más de 50 videotutoriales actualizados</strong>, paso a paso, con todas las funcionalidades que necesitas dominar para convertir HighLevel en tu máquina de adquisición y retención de clientes.</p>
+          <p class="desc">Incluye asistentes IA especializados en el software: resuelve cualquier duda de implementación sin costo y 24/7.</p>
+          <p class="quote">Literalmente hoy mismo… <b>tú y tu agencia podrán convertirse en maestros de la automatización de marketing.</b></p>
+          <div class="disc" data-items="HL" data-label="Ver temario · 50+ videos"></div>
+        </div>
+      </article>
 
-    <article class="res flip rv">
-      <div>
-        <div class="eyebrow">Recurso estratégico 2</div>
-        <h3 class="h h3">The New Agency Model: <span class="l">Roadmap</span></h3>
-        <div class="value">Valor <b>$100 USD</b></div>
-        <p><strong>La ruta exacta para iniciar o formar una agencia élite</strong> para maximización de rentabilidad.</p>
-        <p>Aléjate del modelo tradicional de agencia y rompe con la trampa de “más esfuerzo, más dinero”.</p>
-        <div class="ethic" style="border-color:var(--purple);background:rgba(166,75,228,.08)"><b style="color:#fff;letter-spacing:.2em;font-size:12px">ADVERTENCIA:</b><br>El punto exacto donde tu trayectoria cambia hacia una realidad donde controlas el crecimiento de tu agencia.</div>
-      </div>
-      <div class="res-media"><img src="assets/img/TNAM-TNAM-Roadmap-min.png" alt="eBook The New Agency Model Roadmap"></div>
-    </article>
+      <article class="course rv">
+        <div class="frame contain"><div class="bg" style="background-image:url('assets/img/TNAM-BG3-min.jpg')"></div><img src="assets/img/TNAM-TNAM-Roadmap-min.png" alt="eBook The New Agency Model Roadmap" loading="lazy"></div>
+        <div>
+          <div class="meta">Recurso estratégico 2 <span>Valor <b>$100 USD</b></span></div>
+          <h3 class="h h3">The New Agency Model: <span class="l">Roadmap</span></h3>
+          <p class="desc"><strong>La ruta exacta para iniciar o formar una agencia élite</strong> para maximización de rentabilidad.</p>
+          <p class="desc">Aléjate del modelo tradicional de agencia y rompe con la trampa de “más esfuerzo, más dinero”.</p>
+          <div class="info" style="margin-top:30px"><span class="tag">Advertencia</span><p>El punto exacto donde tu trayectoria cambia hacia una realidad donde controlas el crecimiento de tu agencia.</p></div>
+        </div>
+      </article>
 
-    <article class="res rv">
-      <div>
-        <div class="eyebrow">Programa estratégico 3</div>
-        <h3 class="h h3">Fundamentos estratégicos <span class="l">de agencias</span></h3>
-        <div class="value">Valor <b>$497 USD</b></div>
-        <p><strong>Introducción al sistema que te permite posicionarte para cobrar premium.</strong> 3 sesiones reales con agencias operando en Colombia 🇨🇴, México 🇲🇽 y Estados Unidos 🇺🇸 revelan el mapa completo para construir una agencia que domina su nicho: desde la disección estratégica de mercados verticales hasta los sistemas de cierre que convierten prospectos escépticos en clientes high-ticket que pagan sin negociar.</p>
-        <details class="syl"><summary>Lo que verás en las sesiones grabadas</summary><div class="syl-body">
-          <div class="topic"><b>Disección estratégica de nichos y apalancamiento operativo</b><p>Matices de nichos de alta personalización/alto valor (desarrollos inmobiliarios $2K+) vs. nichos replicables (solar, dental $800–1.5K) y cómo tu estructura operativa determina cuál maximiza tu rentabilidad.</p></div>
-          <div class="topic"><b>Introducción al desarrollo de ofertas irresistibles</b><p>Cómo integrar automatización (HighLevel + proveedores de WhatsApp), Speed to Lead de 60 segundos, seguimiento automatizado y sistemas de nutrición que te posicionan como socio estratégico.</p></div>
-          <div class="topic"><b>Posicionamiento de autoridad y cierres sin persecución</b><p>Técnicas para ventas agencia-cliente, líneas de salida para incrementar autoridad percibida y el speech exacto que convierte llamadas de descubrimiento en cierres.</p></div>
-          <div class="topic"><b>Introducción a pricing high-ticket y garantías anti-riesgo</b><p>Psicología de precios para anclar tu valor, justificar tarifas de $2,000+ sin dudar y desplegar garantías que eliminan el riesgo del cliente.</p></div>
-          <div class="topic"><b>El modelo de la agencia lean</b><p>Cómo apalancarte de la automatización (HighLevel), la IA (prompts) y sistemas de entrega “evergreen” para construir una operación de alto margen que te devuelva tu tiempo.</p></div>
-        </div></details>
-      </div>
-      <div class="res-media"><img src="assets/img/TNAM-Camp-min.png" alt="Sesión estratégica con dueños de agencias"></div>
-    </article>
+      <article class="course rv">
+        <div class="frame"><img src="assets/cursos/fundamentos-estrategicos.webp" alt="Fundamentos estratégicos de agencias" loading="lazy"></div>
+        <div>
+          <div class="meta">Programa estratégico 3 <span>Valor <b>$497 USD</b></span></div>
+          <h3 class="h h3">Fundamentos estratégicos <span class="l">de agencias</span></h3>
+          <p class="desc"><strong>Introducción al sistema que te permite posicionarte para cobrar premium.</strong> 3 sesiones reales con agencias operando en Colombia 🇨🇴, México 🇲🇽 y Estados Unidos 🇺🇸: desde la disección estratégica de mercados verticales hasta los sistemas de cierre que convierten prospectos escépticos en clientes high-ticket.</p>
+          <div class="disc" data-items="FUND" data-label="Lo que verás en las sesiones"></div>
+        </div>
+      </article>
+    </div>
 
-    <div class="center" style="margin-top:44px"><a href="#acceso" class="btn btn-grad">¡Quiero transformar mi agencia!<small>Aplicar ahora y apartar lugar</small></a></div>
+    <div class="cta" style="margin-top:130px">
+      <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+      <a href="#acceso" class="btn btn-grad">¡Quiero transformar mi agencia!<small>Aplicar ahora y apartar lugar</small></a>
+    </div>
   </div>
 </section>
 
-<!-- TOOLKIT -->
-<section class="toolkit" id="toolkit">
+<!-- STEP 2: TOOLKIT -->
+<section class="band" id="toolkit">
   <div class="wrap">
     <div class="s-head center">
-      <span class="kick">Paso 02 <span class="l">· Acceso a tu primer pago</span></span>
-      <h2 class="h h2 rv" style="margin-top:22px">Agency <span class="g">Mastery</span> <span class="l">Toolkit</span></h2>
+      <span class="step"><em>02</em> Acceso a tu primer pago</span>
+      <h2 class="h h2 rv">Agency <span class="g">Mastery</span> <span class="l">Toolkit</span></h2>
       <p class="lead rv">Estos poderosos recursos se te entregan de forma automática en tu primer pago en la plataforma.</p>
     </div>
-    <div class="tk-grid">
-      <article class="tk rv">
-        <div class="tk-media" style="background-image:url('assets/bonus/TNAM-BG-Bonus-A1-min.jpg')"><img src="assets/bonus/TNAM-Bonus-D1-min.png" alt=""></div>
-        <div class="tk-body">
-          <div class="eyebrow">Mastery Toolkit 1</div>
-          <h3 class="h">Campamento de agencias digitales <span class="l">en WhatsApp</span></h3>
-          <div class="value">Valor <b>$1,200 USD</b> anuales</div>
-          <p>Una comunidad consolidada de decenas de agencias desde España hasta LATAM.</p>
-          <ul>
-            <li><b>🔥 Retroalimentación 100% en vivo</b> y acceso directo a la comunidad: expón tus dudas y recibe soluciones probadas por otros dueños de agencias.</li>
-            <li><b>❤️‍🔥 Mejores prácticas compartidas</b>: la agencia que acaba de resolver tu mayor dolor de cabeza comparte exactamente cómo lo hizo.</li>
-            <li><b>🏆 Colaboraciones de alto nivel</b> con agencias de España, EU, México y Latinoamérica.</li>
+
+    <div class="courses">
+      <article class="course rv">
+        <div class="frame contain"><div class="bg" style="background-image:url('assets/bonus/TNAM-BG-Bonus-A1-min.jpg')"></div><img src="assets/bonus/TNAM-Bonus-D1-min.png" alt="Comunidad de dueños de agencias" loading="lazy"></div>
+        <div>
+          <div class="meta">Mastery Toolkit 1 <span>Valor <b>$1,200 USD</b> anuales</span></div>
+          <h3 class="h h3">Campamento de agencias digitales <span class="l">en WhatsApp</span></h3>
+          <p class="desc">Una comunidad consolidada de decenas de agencias desde España hasta LATAM.</p>
+          <ul class="plain">
+            <li><b>Retroalimentación 100% en vivo</b> y acceso directo a la comunidad: expón tus dudas y recibe soluciones probadas por otros dueños de agencias.</li>
+            <li><b>Mejores prácticas compartidas:</b> la agencia que acaba de resolver tu mayor dolor de cabeza comparte exactamente cómo lo hizo.</li>
+            <li><b>Colaboraciones de alto nivel</b> con agencias de España, EU, México y Latinoamérica.</li>
           </ul>
         </div>
       </article>
-      <article class="tk rv">
-        <div class="tk-media" style="background-image:url('assets/bonus/TNAM-BG-Bonus-B1-min.jpg')"><img src="assets/bonus/TNAM-Bonus-A1-min.png" alt=""></div>
-        <div class="tk-body">
-          <div class="eyebrow">Mastery Toolkit 2</div>
-          <h3 class="h">Super agentes I.A. <span class="l">conversacionales con HighLevel</span></h3>
-          <div class="value">Valor <b>$497 USD</b></div>
-          <p><strong style="color:#fff">Captura, califica y convierte leads en automático.</strong> Incrementa drásticamente el valor de tu agencia ofreciendo agentes IA 100% integrados en el flujo comercial de tus clientes: en menos de 24 horas pasas de 0 a vender agentes con HighLevel.</p>
-          <div class="spacer"></div>
-          <details class="syl"><summary>Ver temario</summary><div class="syl-body" id="syl-ag"></div></details>
+
+      <article class="course rv">
+        <div class="frame"><img src="assets/cursos/super-agentes.webp" alt="Super agentes IA conversacionales" loading="lazy"></div>
+        <div>
+          <div class="meta">Mastery Toolkit 2 <span>Valor <b>$497 USD</b></span></div>
+          <h3 class="h h3">Super agentes I.A. <span class="l">conversacionales con HighLevel</span></h3>
+          <p class="desc"><strong>Captura, califica y convierte leads en automático.</strong> Incrementa drásticamente el valor de tu agencia ofreciendo agentes IA 100% integrados en el flujo comercial de tus clientes: en menos de 24 horas pasas de 0 a vender agentes con HighLevel.</p>
+          <div class="disc" data-items="AG" data-label="Ver temario · 10 videos"></div>
         </div>
       </article>
-      <article class="tk rv">
-        <div class="tk-media" style="background-image:url('assets/bonus/TNAM-BG-Bonus-D1-min.jpg')"><img src="assets/bonus/TNAM-Bonus-B1-min.png" alt=""></div>
-        <div class="tk-body">
-          <div class="eyebrow">Mastery Toolkit 3</div>
-          <h3 class="h">Ads Code: <span class="l">campañas y prospectos continuos de alta calidad</span></h3>
-          <div class="value">Valor <b>$997 USD</b></div>
-          <p><strong style="color:#fff">¡Olvídate de la pesadilla de no dar resultados!</strong> Los principios exactos para aumentar el éxito de tus campañas y las metodologías para dar resultados por años, no semanas. Un pilar clave para la máxima retención de clientes.</p>
-          <div class="spacer"></div>
-          <details class="syl"><summary>Ver temario completo</summary><div class="syl-body" id="syl-ads"></div></details>
+
+      <article class="course rv">
+        <div class="frame"><img src="assets/cursos/ads-code.webp" alt="Ads Code" loading="lazy"></div>
+        <div>
+          <div class="meta">Mastery Toolkit 3 <span>Valor <b>$997 USD</b></span></div>
+          <h3 class="h h3">Ads Code: <span class="l">campañas y prospectos continuos de alta calidad</span></h3>
+          <p class="desc"><strong>¡Olvídate de la pesadilla de no dar resultados!</strong> Los principios exactos para aumentar el éxito de tus campañas y las metodologías para dar resultados por años, no semanas. Un pilar clave para la máxima retención de clientes.</p>
+          <div class="disc" data-items="ADS" data-label="Ver temario · 24 videos"></div>
         </div>
       </article>
     </div>
-    <div class="center" style="margin-top:50px"><a href="#acceso" class="btn btn-grad">¡Quiero aplicar ahora!<small>Plazas ocupadas (35 de 35)</small></a></div>
+
+    <div class="cta" style="margin-top:130px">
+      <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+      <a href="#acceso" class="btn btn-grad">¡Quiero aplicar ahora!<small>Plazas ocupadas (35 de 35)</small></a>
+    </div>
   </div>
 </section>
 
-<!-- FLAGSHIP PROGRAM -->
+<!-- STEP 3: FLAGSHIP PROGRAM -->
 <section id="programa">
   <div class="wrap">
-    <div class="s-head center">
-      <span class="kick">Paso 03 <span class="l">· Programa insignia</span></span>
-      <h2 class="h h2 rv" style="margin-top:22px">Programa high ticket <span class="l">de</span> <span class="g">sistematización y ventas</span> <span class="l">para agencias</span></h2>
-      <p class="lead rv">Accede a “El Nuevo Modelo de Agencia” desde tu primer pago y manteniendo tu cuenta. <strong style="color:#fff">Valor del programa completo: $5,800 USD.</strong> Incluye módulos 100% en vivo que no se repetirán.</p>
-    </div>
-    <div class="flag-note rv">
-      <div class="big">×3</div>
-      <p><b>Alerta de valor oculto: training de triple impacto</b>Todos los módulos tienen 3 vertientes de impacto: para tu agencia, para capacitar a tus media buyers y para implementar con tus clientes.</p>
+    <div class="s-head center prog-intro" style="margin-bottom:0">
+      <span class="step"><em>03</em> Programa insignia</span>
+      <h2 class="h h2 rv">Programa high ticket <span class="l">de</span> <span class="g">sistematización y ventas</span> <span class="l">para agencias</span></h2>
+      <p class="lead rv">Accede a “El Nuevo Modelo de Agencia” desde tu primer pago y manteniendo tu cuenta. <strong>Valor del programa completo: $5,800 USD.</strong> Módulos 100% en vivo que no se repetirán.</p>
+      <div class="info rv" style="margin-top:56px;text-align:left"><span class="tag">Alerta de valor oculto</span><p><b>Training de triple impacto.</b> Todos los módulos tienen 3 vertientes: para tu agencia, para capacitar a tus media buyers y para implementar con tus clientes.</p></div>
     </div>
     <div class="mods" id="mods"></div>
-    <p class="qa">Power Q&amp;A y networking al finalizar cada en vivo</p>
-    <div class="center" style="margin-top:34px"><a href="#acceso" class="btn btn-grad">¡Quiero inscribirme ahora!<small>Iniciar proceso de aplicación</small></a></div>
+    <p class="qa g">Cada sesión cierra con Power Q&amp;A y networking</p>
+    <div class="cta" style="margin-top:70px">
+      <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+      <a href="#acceso" class="btn btn-grad">¡Quiero inscribirme ahora!<small>Iniciar proceso de aplicación</small></a>
+    </div>
   </div>
 </section>
 
-<!-- TWO PATHS -->
-<section style="padding-top:40px">
+<!-- TWO PATHS (original design) -->
+<section class="paths-sec">
+  <div class="paths-bg"></div>
   <div class="wrap">
-    <div class="s-head center">
-      <span class="kick">Tu transformación inicia ahora</span>
-      <h2 class="h h2 rv" style="margin-top:22px">Tienes <span class="g">2 caminos</span></h2>
-    </div>
+    <h2 class="paths-title rv">Tienes <b>2 caminos</b>:</h2>
     <div class="paths">
-      <div class="path bad rv"><img src="assets/img/TNAM-Icons-Caminos-1-min.png" alt=""><div><div class="lbl">Camino 1</div><p>Seguir luchando con el modelo viejo, bajas tarifas y alto estrés.</p></div></div>
-      <div class="path good rv"><img src="assets/img/TNAM-Icons-Caminos-2-min.png" alt=""><div><div class="lbl" style="color:#fff">Camino 2</div><p>Convertirte en una agencia rentable, de rápido crecimiento y que no dependa de ti.</p></div></div>
+      <div class="path rv"><img src="assets/img/TNAM-Icons-Caminos-1-min.png" alt=""><h3>Camino 1</h3><p>Seguir luchando con el modelo viejo, bajas tarifas y alto estrés.</p></div>
+      <div class="path rv"><img src="assets/img/TNAM-Icons-Caminos-2-min.png" alt=""><h3>Camino 2</h3><p>Convertirte en una agencia rentable de rápido crecimiento y <b>que no dependa de ti.</b></p></div>
+    </div>
+    <div class="solo rv">
+      <h2 class="h"><b>Solo</b> <b class="g">35 agencias</b></h2>
+      <p>Aplica ahora y accede en un formato que <b>jamás se volverá a repetir</b></p>
+      <div class="progress" role="img" aria-label="Próximo cierre de puertas: 90%"><i></i><span>Próximo cierre de puertas…</span></div>
+      <p class="close">El acceso se cierra al completar los cupos</p>
     </div>
   </div>
 </section>
@@ -539,15 +587,14 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
   <div class="access-bg"></div>
   <div class="wrap">
     <div class="s-head center">
-      <span class="kick">Solo 35 agencias</span>
-      <h2 class="h h2 rv" style="margin-top:22px">Elige tu modalidad <span class="l">de acceso</span></h2>
-      <p class="lead rv">Aplica ahora y accede en un formato que jamás se volverá a repetir. Cupos agotándose.</p>
+      <span class="kick">Solo <b>35 agencias</b></span>
+      <h2 class="h h2 rv">Elige tu modalidad <span class="l">de acceso</span></h2>
     </div>
     <div class="plans">
       <article class="plan rv">
         <span class="lbl">Vía de pago único</span>
         <div class="price">$5,800 USD<small>Impuestos incluidos · Acceso garantizado sin aplicación</small></div>
-        <ul class="checks">
+        <ul class="plain">
           <li><b>Acceso a todos los módulos.</b></li>
           <li><b>+3 sesiones privadas de consultoría 1:1</b> e implementación acelerada con seguimiento personalizado.</li>
           <li>Agencias que ya implementaron HighLevel de forma exitosa.</li>
@@ -559,7 +606,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
       <article class="plan free rv">
         <span class="lbl">Ingreso 100% gratis · Limitado a 35 agencias</span>
         <div class="price"><span class="g">100% gratis</span><small>Vía activación HighLevel</small></div>
-        <ul class="checks">
+        <ul class="plain">
           <li><b>Obtén todo sin pagar nada aplicando en el formulario.</b></li>
           <li>Opción #1 para agencias que están por implementar HighLevel.</li>
           <li>Agencias listas para transformar su modelo con un programa que no las descapitaliza.</li>
@@ -572,61 +619,73 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
     </div>
 
     <div class="why rv">
-      <div class="stop">Alto <span>✋🏼</span></div>
-      <div>
+      <div class="info">
+        <span class="tag">Alto ✋🏼</span>
         <h3>Te tiene que quedar claro por qué tanto valor gratis…</h3>
-        <p>Quiero ser un afiliado HighLevel top en Latinoamérica y para ello voy a ser un motor clave para tu éxito. Cuando te unas:</p>
-        <ul class="checks">
-          <li>Tu agencia experimentará resultados inmediatos que <b>jamás consideraste posibles.</b></li>
-          <li>Naturalmente querrás seguir utilizando la plataforma que está <b>revolucionando tu agencia.</b></li>
-        </ul>
-        <p style="margin-top:16px">Si te entrego el mapa para triunfar, no querrás abandonar el ecosistema que mejoró drásticamente tu realidad financiera. <b>Es la primera vez que un programa transformacional de $5,800 USD te abre una puerta sin costo y sin compromiso.</b> ✅ Es una apuesta por tu éxito a largo plazo.</p>
+        <p>Quiero ser un afiliado HighLevel top en Latinoamérica y para ello voy a ser un motor clave para tu éxito. Cuando te unas, tu agencia experimentará resultados inmediatos que <b>jamás consideraste posibles</b>, y naturalmente querrás seguir utilizando la plataforma que está <b>revolucionando tu agencia.</b></p>
+        <p>Si te entrego el mapa para triunfar, no querrás abandonar el ecosistema que mejoró drásticamente tu realidad financiera. <b>Es la primera vez que un programa transformacional de $5,800 USD te abre una puerta sin costo y sin compromiso.</b> Es una apuesta por tu éxito a largo plazo.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SUMMARY -->
+<!-- SUMMARY (vertical) -->
 <section>
   <div class="wrap">
     <div class="s-head center">
       <span class="kick">Toma acción</span>
-      <h2 class="h h2 rv" style="margin-top:22px">Resumen <span class="l">de lo que</span> <span class="g">obtienes</span></h2>
+      <h2 class="h h2 rv">Resumen <span class="l">de lo que</span> <span class="g">obtienes</span></h2>
     </div>
     <div class="sum">
-      <div class="sum-col rv">
-        <h4>1. Programas y recursos</h4><div class="when">Acceso inmediato con tu prueba gratuita de GHL 💥</div>
-        <div class="sum-row"><div><b>HighLevel Mastery System</b><span class="d">+50 videos de GHL para automatizar tu agencia y clientes</span></div><span class="v">$497</span></div>
-        <div class="sum-row"><div><b>The New Agency Model Roadmap</b><span class="d">La ruta hacia la máxima rentabilidad</span></div><span class="v">$100</span></div>
-        <div class="sum-row"><div><b>Fundamentos estratégicos de agencias</b><span class="d">3 sesiones grabadas</span></div><span class="v">$497</span></div>
+      <div class="sum-block rv" style="--acc:var(--mint)">
+        <div class="no">01</div>
+        <div>
+          <h3>Programas y recursos</h3><div class="when">Acceso inmediato con tu prueba gratuita de HighLevel</div>
+          <div class="sum-rows">
+            <div class="sum-row"><div><b>HighLevel Mastery System</b><span class="d">+50 videos para automatizar tu agencia y a tus clientes</span></div><span class="v">$497</span></div>
+            <div class="sum-row"><div><b>The New Agency Model Roadmap</b><span class="d">La ruta hacia la máxima rentabilidad</span></div><span class="v">$100</span></div>
+            <div class="sum-row"><div><b>Fundamentos estratégicos de agencias</b><span class="d">3 sesiones grabadas</span></div><span class="v">$497</span></div>
+          </div>
+        </div>
       </div>
-      <div class="sum-col rv">
-        <h4>2. Agency Mastery Toolkit</h4><div class="when">Entrega automática en tu primer pago de HighLevel</div>
-        <div class="sum-row"><div><b>Comunidad de dueños de agencias</b><span class="d">Crecimiento acelerado en comunidad</span></div><span class="v">$1,200/año</span></div>
-        <div class="sum-row"><div><b>Super agentes I.A. conversacionales</b><span class="d">Tu primer agente IA en tiempo récord</span></div><span class="v">$497</span></div>
-        <div class="sum-row"><div><b>Ads Code</b><span class="d">Resultados consistentes para tus clientes</span></div><span class="v">$997</span></div>
+      <div class="sum-block rv" style="--acc:var(--purple)">
+        <div class="no">02</div>
+        <div>
+          <h3>Agency Mastery Toolkit</h3><div class="when">Entrega automática en tu primer pago de HighLevel</div>
+          <div class="sum-rows">
+            <div class="sum-row"><div><b>Comunidad de dueños de agencias</b><span class="d">Crecimiento acelerado en comunidad</span></div><span class="v">$1,200/año</span></div>
+            <div class="sum-row"><div><b>Super agentes I.A. conversacionales</b><span class="d">Tu primer agente IA en tiempo récord</span></div><span class="v">$497</span></div>
+            <div class="sum-row"><div><b>Ads Code</b><span class="d">Resultados consistentes para tus clientes</span></div><span class="v">$997</span></div>
+          </div>
+        </div>
       </div>
-      <div class="sum-col rv">
-        <h4>3. Programa high-ticket en vivo + 🔥 hotseats</h4><div class="when">Manteniendo tu cuenta</div>
-        <div id="sum-mods"></div>
+      <div class="sum-block rv" style="--acc:var(--pink)">
+        <div class="no">03</div>
+        <div>
+          <h3>Programa high ticket en vivo + hotseats</h3><div class="when">Manteniendo tu cuenta</div>
+          <div class="sum-rows" id="sum-mods"></div>
+        </div>
       </div>
     </div>
     <div class="total rv">
-      <div class="was">Valor total<s>$11,088 USD</s></div>
-      <div class="now"><span class="g">100% gratis</span></div>
-      <a href="#acceso" class="btn btn-grad">Apartar lugar<small>35 de 35 agencias</small></a>
+      <div class="was">Valor total <s>$11,088 USD</s></div>
+      <div class="now g">100% gratis</div>
+      <div class="cta">
+        <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+        <a href="#acceso" class="btn btn-grad">Apartar lugar<small>35 de 35 agencias</small></a>
+      </div>
     </div>
-    <p class="fine">Afiliarte con nuestro enlace no es vinculante y no nos dará acceso a tu cuenta nunca. HighLevel nos envía un webhook y tus accesos se activan en automático.<br>Dudas al correo <a href="mailto:hola@agenciat23.com" style="color:#fff">hola@agenciat23.com</a></p>
+    <p class="fine">Afiliarte con nuestro enlace no es vinculante y no nos dará acceso a tu cuenta nunca. HighLevel nos envía un webhook y tus accesos se activan en automático. Dudas al correo <a href="mailto:hola@agenciat23.com">hola@agenciat23.com</a></p>
   </div>
 </section>
 
 <!-- GUARANTEE -->
-<section style="padding-top:40px">
+<section class="divider">
   <div class="wrap guar">
     <div class="seal rv"><div><div class="p">100%</div><div class="t">Garantizado</div></div></div>
     <div class="rv">
       <span class="kick">La garantía más poderosa de la industria digital</span>
-      <h2 class="h h2" style="margin:22px 0 28px;font-size:clamp(32px,3.6vw,52px)">Con la entrada vía HighLevel <span class="l">no pagarás ni un solo centavo adicional…</span> <span class="g">nunca.</span></h2>
+      <h2 class="h h2">Con la entrada vía HighLevel <span class="l">no pagarás ni un solo centavo adicional…</span> <span class="g">nunca.</span></h2>
       <p>Es un intercambio tan brutalmente desequilibrado a tu favor que roza lo irracional. <b>Si ingresas por la vía de HighLevel, puedes cancelar en cualquier momento.</b> HighLevel solo nos paga si tú mantienes tu cuenta; por eso haremos que tengas un éxito hiper-acelerado con tu agencia.</p>
       <p><b>Si ingresas por la vía pagada</b> tendrás los programas con acceso inmediato, 3 sesiones 1 a 1 directamente con Luis Tenorio y todo el contenido del programa. Si después de 7 meses de implementación con nuestro acompañamiento no subes $15,000 USD tu facturación con márgenes del 50%, <b>te devolvemos el 100% de tu inversión.</b></p>
     </div>
@@ -634,31 +693,29 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 </section>
 
 <!-- INSTRUCTOR -->
-<section id="instructor" style="background:var(--ink);border-top:1px solid var(--line)">
+<section id="instructor" class="divider">
   <div class="wrap">
     <div class="inst">
       <div class="inst-media rv"><img src="assets/img/luis-tenorio.webp" alt="Luis Tenorio, instructor del programa, con los brazos cruzados"></div>
       <div class="rv">
         <span class="kick">Instructor del programa</span>
-        <h2 class="h h2" style="margin-top:22px">Luis <span class="l">Tenorio</span></h2>
+        <h2 class="h h2" style="margin-top:24px">Luis <span class="l">Tenorio</span></h2>
         <div class="role g">Agencia T23 · Desde 2013</div>
         <p>Al frente de la Agencia T23 ha ejecutado estrategias integrales para instituciones clave del sector público como ASIPONA Veracruz y ASIPONA Puerto Lázaro Cárdenas, con la creación de la marca “Lázaro Cárdenas Port Community”.</p>
         <p>Campañas internacionales para el Aquarium del Puerto de Veracruz, partner estratégico de Enfocando Resultados y colaboración directa con Grupo RUBA, capacitando a 270+ comerciales en 16 ciudades, además de los clientes de desarrollo inmobiliario más grandes de México.</p>
-        <div class="courses">
-          <div class="course"><h4>De Cero a Pro</h4><p>Curso referente con más de 4,500 media buyers, freelancers, traffickers y dueños de negocio en México, EU, España y Latinoamérica. Lanzado en 2020 y actualizado en 2024.</p></div>
-          <div class="course"><h4>Acelerads Real Estate</h4><p>Entrenamiento especializado en prospección inmobiliaria: principios de generación de prospectos y optimización de campañas.</p></div>
+        <div class="inst-courses">
+          <div><h4>De Cero a Pro</h4><p>Curso referente con más de 4,500 media buyers, freelancers, traffickers y dueños de negocio en México, EU, España y Latinoamérica. Lanzado en 2020 y actualizado en 2024.</p></div>
+          <div><h4>AcelerAds Real Estate</h4><p>Entrenamiento especializado en prospección inmobiliaria: principios de generación de prospectos y optimización de campañas.</p></div>
         </div>
         <div class="stat"><b class="g">4,500+</b><span>Alumnos en EU, México y América Latina</span></div>
       </div>
     </div>
-    <div class="exp">
-      <h3 class="h h3 rv">No somos simplemente una agencia digital; <span class="l">somos diseñadores de sistemas completos de venta impulsados por</span> <span class="g">IA.</span></h3>
-      <div class="rv">
-        <p>Con operación desde 2013 en Agencia T23 y más de una década de experiencia, hemos perfeccionado una metodología que integra principios avanzados de persuasión, economía del comportamiento y automatización, generando resultados consistentes para clientes de diversos sectores.</p>
-        <div class="links">
-          <a href="https://www.agenciat23.com/clientes" target="_blank" rel="noopener" class="btn btn-line">Ver más clientes</a>
-          <a href="https://luistenorio.com/testimonios" target="_blank" rel="noopener" class="btn btn-line">Ver testimonios</a>
-        </div>
+    <div class="exp rv">
+      <h3 class="h h3">No somos simplemente una agencia digital; <span class="l">somos diseñadores de sistemas completos de venta impulsados por</span> <span class="g">IA.</span></h3>
+      <p>Con operación desde 2013 en Agencia T23 y más de una década de experiencia, hemos perfeccionado una metodología que integra principios avanzados de persuasión, economía del comportamiento y automatización, generando resultados consistentes para clientes de diversos sectores.</p>
+      <div class="links">
+        <a href="https://www.agenciat23.com/clientes" target="_blank" rel="noopener" class="btn btn-line">Ver más clientes</a>
+        <a href="https://luistenorio.com/testimonios" target="_blank" rel="noopener" class="btn btn-line">Ver testimonios</a>
       </div>
     </div>
   </div>
@@ -670,9 +727,12 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
   <div class="wrap">
     <img class="iso rv" src="assets/logo/isotipo.png" alt="">
     <h2 class="h rv">¡Última oportunidad <span class="l">de</span> <span class="g">tomar acción!</span></h2>
-    <p class="lead rv">El acceso se cierra definitivamente al completar las 35 agencias. Lugares apartados: 35 de 35.</p>
-    <a href="#acceso" class="btn btn-grad rv">¡Quiero obtener este valor masivo!<small>Iniciar proceso de aplicación ahora</small></a>
-    <div><span class="close">Cupos limitados · Formato que no se volverá a repetir</span></div>
+    <p class="lead rv">El acceso se cierra definitivamente al completar las 35 agencias.</p>
+    <div class="cta rv">
+      <svg class="cta-arrow" aria-hidden="true"><use href="#chevs"/></svg>
+      <a href="#acceso" class="btn btn-grad">¡Quiero obtener este valor masivo!<small>Iniciar proceso de aplicación ahora</small></a>
+      <div class="progress" role="img" aria-label="Plazas ocupadas: 35 de 35 agencias" style="--v:100%"><i></i><span>Plazas ocupadas · 35 de 35</span></div>
+    </div>
   </div>
 </section>
 </main>
@@ -701,93 +761,137 @@ footer{border-top:1px solid var(--line);padding:70px 0 40px;font-size:13.5px;col
 <script>
 /* ---------- Data ---------- */
 const HL=[
- ["⚙️ Arquitectura y configuración estratégica",[
+ ["Arquitectura y configuración estratégica",[
   ["Arquitectura estratégica de HighLevel: control de subcuentas y configuraciones","17:22"],["Establece tu marca en la plataforma y proyecta autoridad","5:18"],["Visión panorámica: dominio total del ecosistema HighLevel","24:23"],["Integración de redes sociales y activos publicitarios","4:36"],["Campos personalizados que catapultan segmentación","9:38"],["Configuración de pipelines para avance de prospectos","4:49"],["Vinculación y mapeo de campos de formularios de Meta","3:27"],["Controles de acceso: usuarios y jerarquía de roles","11:07"],["Ingeniería de automatización: workflows que trabajan mientras duermes","9:11"],["Etiquetado estratégico para control de contactos","3:15"],["Snippets que eliminan trabajo repetitivo","6:22"],["Arquitectura maestra de captura y gestión de leads","21:12"],["Modificación estratégica de workflows","2:41"],["Respuesta de WhatsApp instantánea automatizada","4:48"],["Sistema anti-bloqueo para tu agencia y tus clientes","3:34"],["Configuración de CAPI (API de conversiones de Meta)","9:33"],["Instalación y validación del conjunto de datos de Meta","5:38"],["Gestión de activos digitales y multimedia","1:41"],["Control de calidad de comunicaciones automatizadas","2:33"],["Formularios generadores de conversiones","18:24"],["Duplicación de flujos y respuesta hiperpersonalizada","13:48"],["Automatización de mensajería sin intervención humana","3:09"],["IA en acción: respuesta automatizada en redes sociales","32:08"],["Seguimiento con IA tipo blast seccionado a toda la base","10:14"]]],
- ["🗓️ Agendamiento y automatización de citas 24/7",[
+ ["Agendamiento y automatización de citas 24/7",[
   ["Integración de calendarios y plataformas de reuniones","6:01"],["Dominio completo del ecosistema de calendarios","5:56"],["Arsenal completo de tipos de calendarios","5:50"],["Blueprint de calendarios para conquista de nicho","PDF"],["Evaluación estratégica de calendarios personalizados","PDF"],["Plan de implementación de calendarios: ejemplo de nicho","PDF"],["Ajustes avanzados que catapultan conversiones","21:11"],["Formas de agendar citas en calendario","7:13"],["Integración de calendarios en funnels de conversión","4:38"],["Sistema de recordatorios que pulveriza no-shows","4:38"]]],
- ["📲 Implementación de WhatsApp en el sistema",[
+ ["Implementación de WhatsApp en el sistema",[
   ["Sistema 1 · Vincular una cuenta de WhatsApp (1/2)","4:14"],["Sistema 1 · Finaliza la vinculación (2/2)","9:16"],["Sistema 2 · Instalación (1/4)","5:47"],["Sistema 2 · WhatsApps con usuarios ilimitados (2/4)","1:13"],["Sistema 2 · Nota de asignación de usuarios (3/4)","1:44"],["Sistema 2 · Notificaciones internas (4/4)","3:04"]]],
- ["☑️ Funnels, email marketing y dominios",[
+ ["Funnels, email marketing y dominios",[
   ["Dominio estratégico de etiquetas para segmentación","6:19"],["Valores customizados: ingeniería de datos","5:37"],["Fundamentos del desarrollo de funnels","9:04"],["Construcción de funnels desde los cimientos","46:29"],["Creación estratégica de páginas de confirmación","3:56"],["Diseño de alto impacto visual para diseñadores","30:27"],["Compresión estratégica para velocidad demoledora","9:40"],["Puerta de entrada al email marketing","2:52"],["Plantillas de emails desde cero","15:47"],["Secuencia de nutrición de email marketing","12:20"],["Exportación de datos a Google Sheets","4:01"],["Adquisición y vinculación de dominios","7:01"],["Sub-dominio y registro CNAME para funnel","2:22"],["Email con dominio propietario","8:36"],["Registros para envío de correos con dominio de marca","4:37"]]]
 ];
-const AG=[["🧠 Introducción, brand voice prompt y creación guiada de bot","18:51"],["🛠️ Bot basado en prompt y configuraciones avanzadas (1)","12:25"],["🤖 Bot basado en prompt y profundización de configuración (2)","42:39"],["🤖 Estructuración y prompts de bases de conocimiento","24:04"],["🧠 Marco mental: tipos y estados de bot","12:52"],["📝 Introducción a workflows de control y activación de bots","14:14"],["🔧 Workflows avanzados de control de bots + snapshot","35:20"],["⚡ Control de bot: pre-asignar un bot","3:06"],["🧠 Consideraciones estratégicas","33:05"],["🤖 Crear agentes basados en flujos","15:30"]];
-const ADS=[["Marketing vs ventas","5:07"],["Principio de venta directa","2:19"],["KISS","6:38"],["Capitalización de públicos","13:54"],["Elementos primarios de cualificación","4:14"],["Alineación segmento-mensaje","13:36"],["Claridad total","11:22"],["Políticas flexibles","5:18"],["Estructura ganadora de campañas","10:50"],["Estructura de información","10:29"],["Activadores de valor","38:30"],["La nueva nomenclatura","7:00"],["Diseño de ángulos","20:38"],["Reguladores de calidad","9:26"],["Modelo científico de diseño de comportamiento","26:17"],["Diseño de customer buying journey","21:51"],["Total sales coverage","10:19"],["La continuidad del éxito","4:03"],["Potenciación de unicorn ads","7:56"],["The diamond effect","5:21"],["Ley de los rendimientos decrecientes","8:39"],["El lado oscuro de la cualificación","6:24"],["Judged by the market","3:17"],["El factor WOW","7:44"]];
+const AG=[["Introducción, brand voice prompt y creación guiada de bot","18:51"],["Bot basado en prompt y configuraciones avanzadas · Parte 1","12:25"],["Bot basado en prompt y profundización de configuración · Parte 2","42:39"],["Estructuración y prompts de bases de conocimiento","24:04"],["Marco mental: tipos y estados de bot","12:52"],["Introducción a workflows de control y activación de bots","14:14"],["Workflows avanzados de control de bots + snapshot","35:20"],["Control de bot: pre-asignar un bot","3:06"],["Consideraciones estratégicas","33:05"],["Crear agentes basados en flujos","15:30"]];
+const ADS=[["Marketing vs. ventas","5:07","Alinea el 100% de tus esfuerzos a la venta."],["Principio de venta directa","2:19","Elimina divagaciones con campañas directo al dinero."],["KISS","6:38","Lanza rápido y mide sin complejidades."],["Capitalización de públicos","13:54","Maximiza resultados con estratificación de públicos."],["Elementos primarios de cualificación","4:14","Leads de alta calidad bajo demanda."],["Alineación segmento-mensaje","13:36","Multiplica la rentabilidad con mensajes hiperpersonalizados."],["Claridad total","11:22","La estrategia segura para extraer el mayor dinero de tus campañas."],["Políticas flexibles","5:18","Libera el potencial de tus campañas sin trabas."],["Estructura ganadora de campañas","10:50","Domina la arquitectura que genera resultados consistentes."],["Estructura de información","10:29","Consigue un incremento radical de conversiones."],["Activadores de valor","38:30","Multiplica el valor percibido con sesgos y heurísticas poderosas."],["La nueva nomenclatura","7:00","Reduce hasta 70% el tiempo invertido en el Ads Manager."],["Diseño de ángulos","20:38","Penetra mercados con mensajes que entran como cuchillo en mantequilla."],["Reguladores de calidad","9:26","Genera campañas con leads de alto perfil."],["Modelo científico de diseño de comportamiento","26:17","Alta conversión desde los anuncios hasta la venta."],["Diseño de customer buying journey","21:51","Mapea y domina cada punto de decisión del cliente."],["Total Sales Coverage","10:19","Recupera hasta el 40% de los leads perdidos de tu agencia o tus clientes."],["La continuidad del éxito","4:03","Preserva lo que funciona y optimiza tu operación."],["Potenciación de Unicorn Ads","7:56","Identifica anuncios unicornio y rompe límites de presupuesto."],["The Diamond Effect","5:21","Diseña anuncios que brillan entre la multitud."],["Ley de los rendimientos decrecientes","8:39","Reconoce límites y optimiza recursos con inteligencia."],["El lado oscuro de la cualificación","6:24","Usa automatización e IA para tratar solo con prospectos perfilados."],["Judged by the Market","3:17","Comprende el proceso de decisión market-first."],["El factor WOW","7:44","Branding estratégico y activación del efecto halo."]];
+const FUND=[["Disección estratégica de nichos y apalancamiento operativo","Nichos de alta personalización y alto valor (desarrollos inmobiliarios, $2K+) vs. nichos replicables (solar, dental, $800–1.5K), y cómo tu estructura operativa define cuál maximiza tu rentabilidad."],["Introducción al desarrollo de ofertas irresistibles","Integra HighLevel, WhatsApp automatizado, speed to lead de 60 segundos y sistemas de nutrición para posicionarte como socio estratégico y no como proveedor commodity."],["Posicionamiento de autoridad y cierres sin persecución","Técnicas de venta agencia-cliente, líneas de salida que elevan tu autoridad y el speech exacto que convierte llamadas de descubrimiento en cierres."],["Introducción a pricing high-ticket y garantías anti-riesgo","Psicología de precios para anclar tu valor, justificar tarifas de $2,000+ sin dudar y desplegar garantías que eliminan el riesgo del cliente."],["El modelo de la agencia lean","Apaláncate de la automatización, la IA y sistemas de entrega evergreen para una operación de alto margen que te pague con dinero y te devuelva tu tiempo."]];
 
+/* Icon paths for module imagotipos (24×24, stroked with brand gradient) */
+const ICONS={
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
+ flask:'<path d="M9 2.5h6M10 2.5v6.2L4.6 18.4A2 2 0 0 0 6.3 21.5h11.4a2 2 0 0 0 1.7-3.1L14 8.7V2.5"/><path d="M7.2 14.5h9.6"/><circle cx="10.5" cy="17.6" r=".6"/><circle cx="13.8" cy="16.8" r=".6"/>',
+ lock:'<rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M9.2 16l2 2 3.6-3.6"/>',
+ funnel:'<path d="M3 4h18l-7 8.2v5.8l-4 2.2v-8z"/><path d="M17.5 14.5l2.5-2.5M20 12v3M20 12h-3"/>',
+ engine:'<path d="M20 11.5a8 8 0 0 0-14.6-4.4M4 3.5v4h4"/><path d="M4 12.5a8 8 0 0 0 14.6 4.4M20 20.5v-4h-4"/><rect x="9" y="9" width="6" height="6" rx="1.2"/>',
+ ia:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r=".8"/>',
+ diamond:'<path d="M6.5 3.5h11L22 9.5 12 21 2 9.5z"/><path d="M2 9.5h20M9 3.5 7.5 9.5 12 21l4.5-11.5L15 3.5"/>'
+};
+
+/* Modules: hook, body and alerts from the most recent version; benefits and part of the topics from /programa */
 const MODS=[
- {no:"01",name:"Niche Commander",tag:"🧲 Sistema magnético de atracción de clientes",date:"18 de abril 2026",short:"Internacionaliza tu servicio y domina la atracción de nicho.",
-  desc:"Cómo pasar de “buscar” clientes en un océano rojo a dominar una categoría de forma aplastante, donde eres la única opción lógica para clientes de +$1,500 a +$4,000 USD de recurrencia mensual.",
-  ben:[["🧠 De operadora a consultora","Vende infraestructuras de persuasión, IA, automatización y consulting: solo alto valor y baja inversión de tiempo."],["🏆 Selecciona solo a los mejores","Tu comunicación dejará de sonar genérica y tocará las fibras que hacen que el cliente quiera trabajar contigo."],["💥 Precios más altos, entrega estándar","Si todos tus clientes tienen el mismo problema, solo necesitas una solución perfecta que escalas infinitamente."]],
-  topics:[["Economía de nicho y sofisticación de agencia","Selecciona tu nicho para maximizar rentabilidad, audiencia y capacidad de venta escalable."],["Productización diferenciada","Las bases de la productización del servicio, la única vía para escalar servicios DFY de agencia."],["El efecto de la “tercera visita”","Identifica el “a-ha moment” de tu industria para construir ofertas que intervengan la facturación real."],["El prompt de diccionario “insider”","Habla el lenguaje del nicho igual o mejor que ellos y sé recibido como un aliado de élite."],["Mega prompt de extracción de dolores y deseos de nivel primitivo",'Accede a motivaciones subconscientes para generar copy que derriba objeciones en automático.',1]],
+ {no:"01",icon:"target",name:"Niche Commander",sub:"Sistema magnético de atracción de clientes",short:"Internacionaliza tu servicio y domina la atracción de nicho.",
+  hook:"El secreto que transforma tu agencia de “una más en el océano rojo” en la única opción para tu cliente, haciendo que te pague sin dudar.",
+  body:"Cuando dominas un territorio vertical específico, te conviertes en un nativo de la industria: dominas sus tecnicismos, sus puntos de dolor y cierras ventas de forma fácil.\n\nTu instinto de supervivencia te susurra que “atender a todos maximiza oportunidades”… esta es la mentira que mantiene a los dueños de agencias en una jaula autoimpuesta.",
+  ben:[["De operadora a consultora","Vende infraestructuras de persuasión, IA, automatización y consulting: solo alto valor y baja inversión de tiempo."],["Selecciona solo a los mejores","Tu comunicación dejará de sonar genérica y tocará las fibras que hacen que el cliente quiera trabajar contigo."],["Precios más altos, entrega estándar","Si todos tus clientes tienen el mismo problema, solo necesitas una solución perfecta que escalas infinitamente."]],
+  topics:[["Decodificación del buyer persona","Disección de las estructuras de pensamiento, necesidades, dolores y deseos subconscientes que gobiernan las decisiones aparentemente “racionales” de tu audiencia objetivo."],["Sistema de conquista vertical","Crea y reclama una categoría mental y adueñate de beneficios universales para que, en la mente de tu prospecto, seas la única opción lógica."],["Radiografía psicográfica completa: dolores primitivos que nadie verbaliza","Un megaprompt especializado en la disección completa de tu buyer persona: extrae los dolores primitivos, los deseos subconscientes y las frustraciones ocultas.",1],["Economía de nicho y sofisticación de agencia","Selecciona tu nicho para maximizar rentabilidad, audiencia y capacidad de venta escalable."],["Productización diferenciada","Las bases de la productización del servicio, la única vía para escalar servicios DFY de agencia."],["El efecto de la “tercera visita”","Identifica el “a-ha moment” de tu industria para construir ofertas que intervengan la facturación real."],["El prompt de diccionario “insider”","Habla el lenguaje del nicho igual o mejor que ellos y sé recibido como un aliado de élite."]],
   close:"<b>Niche Commander…</b> es tu pasaporte a un mercado océano azul, donde podrás cobrar más haciendo menos."},
- {no:"02",name:"Kill Offer Alchemy",tag:"⚗️ La ciencia de la oferta irresistible y el high ticket",date:"1ro de mayo 2026",short:"Adiós “horas trabajadas”. Hola “automatización instalada”.",
-  desc:"De perseguidor de prospectos a selector de élite: configura ofertas que aniquilan la comparación por precio y te entregan una rentabilidad brutal con una mínima inversión de tiempo.",
-  ben:[["❌ Adiós a clientes pesadilla","Tu oferta te dará tanta confianza que ellos sentirán que rechazarte es un riesgo para su negocio."],["💰 Maximiza tu margen","Cobra por el problema, no por las horas, con una oferta basada en IA, automatización y consulting comercial."],["⚙️ Estandariza tu entrega","Una solución perfecta que escalas infinitamente, cobrando cada vez más por ella."]],
-  topics:[["Fórmula exacta de oferta perfecta","Estructura tu promesa con métrica de transformación, dominio de categoría y mecanismo lógico."],["Integración de las 3 palancas de alto valor","Agentes IA, automatización comercial y consulting estratégico: altísimo valor, bajísima inversión de tiempo."],["Garantías de “cuello en juego”","Invierte el riesgo para que contratarte sea una decisión segura."],["Pricing psicológico y análisis de proxys de valor","Sitúate siempre en el límite superior del rango de precio y cobra lo que vales.",1],["Integración de consulting de agencia","Un stack de valor tan abrumador (y fácil de entregar) que tu precio se percibe irrelevante."]],
+ {no:"02",icon:"flask",name:"Kill Offer Alchemy",sub:"Ingeniería de ofertas high ticket",short:"Adiós “horas trabajadas”. Hola “automatización instalada”.",
+  hook:"Forja ofertas tan devastadoramente poderosas que dirás adiós a las negociaciones sobre precio, y que te permiten escalar con sistemas y valor, no con tiempo.",
+  body:"Activa elementos de shock value que te posicionan instantáneamente en otra dimensión competitiva, configurando un stack de valor tan abrumador (y fácil de entregar) que tu precio se percibirá irrelevante.\n\nConvierte tu miedo a cobrar lo que mereces en una confianza inquebrantable.",
+  ben:[["Adiós a clientes pesadilla","Tu oferta te dará tanta confianza que ellos sentirán que rechazarte es un riesgo para su negocio."],["Maximiza tu margen","Cobra por el problema, no por las horas, con una oferta basada en IA, automatización y consulting comercial."],["Estandariza tu entrega","Una solución perfecta que escalas infinitamente, cobrando cada vez más por ella."]],
+  topics:[["Disección de ofertas irresistibles","Los componentes que transforman propuestas ordinarias en máquinas de conversión infalibles."],["Benchmark estratégico","Metodología para extraer los puntos calientes de las ofertas competidoras y reconfigurarlos en una propuesta que hace que tu competencia se vea anticuada."],["Ingeniería de precios premium","Los mecanismos psicológicos que aniquilan tu miedo a cobrar tarifas elevadas y te liberan de fijar precios basados en costos.",1],["Integración de sistemas de bajo esfuerzo y alto impacto","Identifica y empaqueta los componentes de tu servicio con mayor valor percibido y menor costo operativo."],["Garantías de poder: elimina el riesgo y domina el cierre","3 tipos de garantías probadas que te posicionan como autoridad y aceleran el cierre."],["Fórmula exacta de oferta perfecta","Estructura tu promesa con métrica de transformación, dominio de categoría y mecanismo lógico."],["Integración de las 3 palancas de alto valor","Agentes IA, automatización comercial y consulting estratégico: altísimo valor, bajísima inversión de tiempo."]],
   close:"<b>Kill Offer Alchemy…</b> es tu arma final para una oferta apalancada en IA, automatización y consulting… no en tiempo."},
- {no:"03",name:"The Agency Closer",tag:"🤝🏼 Arsenal psicológico para cierres high ticket",date:"22 de mayo 2026",short:"Confianza aplastante en tus ventas high-ticket en Zoom.",
-  desc:"Domina cada fase de la venta para transformar prospectos en clientes que pagan de $1,500 a $4,000+ USD mensuales sin cuestionar tu valor.",
-  ben:[["🎯 Lidera la reunión de venta","Ejecuta un protocolo probado donde tú eres el guía y el cliente es el guiado."],["🛡️ Blindaje ante objeciones","Con marcos Challenger, las objeciones se disuelven antes de verbalizarse."],["🧠 Asegura el cierre","Activa palancas de comportamiento y aumenta drásticamente tu tasa de cierre."]],
-  topics:[["La táctica #1 de desactivación de defensas","Una frase precisa al inicio de la conversación que desactiva las barreras del cliente."],["La estrategia de “cámara de eco”","Reactivación psicológica del dolor que acelera el ciclo de cierre.",1],["Metodologías y marcos de poder","Técnicas Sandler como Up-Front Contracts que invierten la dinámica de poder."],["Técnicas behavioral de alto voltaje","Arrogancia estratégica y certeza total calibradas para ventas de agencia.",1],["Estructura maestra de arquitectura de persuasión","Construye activos persuasivos —como los renders de un arquitecto— para cierres consistentes de alto valor."]],
+ {no:"03",icon:"lock",name:"The Agency Closer",sub:"Arsenal psicológico para cierres de alto valor",short:"Confianza aplastante en tus ventas high ticket en Zoom.",
+  alert:["Alerta de valor oculto","El siguiente módulo no solo te servirá a ti: será invaluable para entrenar a <b>tus propios cerradores de venta</b>, un potente activo liberador de tiempo."],
+  hook:"Domina cada fase de la venta para transformar prospectos en clientes que pagan de $1,500 a $2,000+ USD mensuales sin cuestionar tu valor.",
+  body:"La mayoría de agencias pierden contratos de alto valor en los primeros 5 minutos de una llamada sin siquiera percatarse del momento exacto en que fueron eliminadas mentalmente.\n\nDecodificarás los puntos de inflexión psicológicos de la venta, los gatillos emocionales que bypasean los centros de resistencia racional y las secuencias narrativas que posicionan tu agencia como la única opción concebible.",
+  ben:[["Lidera la reunión de venta","Ejecuta un protocolo probado donde tú eres el guía y el cliente es el guiado."],["Blindaje ante objeciones","Con marcos Challenger, las objeciones se disuelven antes de verbalizarse."],["Asegura el cierre","Activa palancas de comportamiento y aumenta drásticamente tu tasa de cierre."]],
+  topics:[["Dominio total del ciclo de venta de agencias high ticket","Decodificación de cada etapa crítica del proceso de venta para agencias de ingresos recurrentes, desde la apertura hasta el cierre."],["Generar autoridad instantánea","El método psicológico que reconfigura la dinámica de poder en la llamada y te establece como la autoridad indiscutible."],["El sistema de activación emocional pre-llamada","Diseña cada punto de contacto, del formulario a los recordatorios, para que el prospecto llegue ansioso por escucharte."],["Arquitectura de cierre y manejo de objeciones a nivel inconsciente","Presenta el precio con anclaje y contraste, y maneja objeciones con reencuadres psicológicos."],["La táctica #1 de desactivación de defensas","Una frase precisa al inicio de la conversación que desactiva las barreras del cliente."],["La estrategia de “cámara de eco”","Reactivación psicológica del dolor que acelera el ciclo de cierre.",1],["Metodologías y marcos de poder","Técnicas Sandler como Up-Front Contracts que invierten la dinámica de poder."],["Técnicas behavioral de alto voltaje","Arrogancia estratégica y certeza total calibradas para ventas de agencia.",1]],
   close:"<b>The Agency Closer…</b> cualquier novato cierra clientes de $500 USD; para los de $2,000 o más necesitas un sistema de autoridad."},
- {no:"04",name:"Funnel Accelerator",tag:"🌪️ Ingeniería de adquisición y copy de alto voltaje",date:"29 de mayo 2026",short:"El plano maestro para funnels de alta conversión.",
-  desc:"Deja de susurrar en el mercado y comienza a detonar avalanchas de demanda.",
-  ben:[["🔥 Detona avalanchas de demanda","Voltaje emocional en tus VSLs y anuncios para que tus prospectos sientan urgencia de agendar."],["🧘🏻‍♂️ Escalabilidad sin estrés","Un sistema de “ángulos de comunicación” que permite que las campañas corran por meses."],["🐟 Pesca en grande","Selecciona clientes y toma el mando real de tu facturación."]],
-  topics:[["Activación sistemática de voltaje emocional","Mensajes que se sienten físicamente y le hablan directo al instinto."],["Amplificación sensorial y primaria","Técnicas para infiltrar los 5 sentidos en tu copy."],["Arquitectura de VSLs y funnels de alto impacto","Disecciona las estructuras de los videos de venta más lucrativos."],["Orquestación de campañas con base en algoritmo","Meta Ads con CBO, API de conversiones y segmentación mixta."],["Sistema de prompts de persuasión profunda","Archivos Markdown para configurar tu propio Claude Project o Gem como redactor de élite.",1]],
+ {no:"04",icon:"funnel",name:"Funnel Accelerator",sub:"Campañas de poder y captación de clientes de alto valor",short:"El plano maestro para funnels de alta conversión.",
+  hook:"El playbook completo para construir máquinas de adquisición que combinan copywriting de alto voltaje, ángulos de comunicación irresistibles y funnels de precisión quirúrgica.",
+  body:"No vas a aprender “trucos”: vas a instalar un sistema completo para ganar la atención y estructurar funnels que hagan que tus prospectos se deslicen hasta el Zoom, convencidos de tu valor.\n\nTe entregaremos los secretos del copywriting que no solo informa, sino que provoca una respuesta visceral.",
+  ben:[["Detona avalanchas de demanda","Voltaje emocional en tus VSLs y anuncios para que tus prospectos sientan urgencia de agendar."],["Escalabilidad sin estrés","Un sistema de “ángulos de comunicación” que permite que las campañas corran por meses."],["Pesca en grande","Selecciona clientes y toma el mando real de tu facturación."]],
+  topics:[["Copywriting de alto voltaje","Domina los 5 principios para que tus textos hagan sentir y vibrar a tus clientes."],["Ingeniería de funnels de precisión: el modelo VSL-a-cita","La estructura de un VSL ganador, micro vs. macro conversiones y las mejores arquitecturas de funnels."],["Conversion API: atribución real y ROAS confiable","Activación condicional de la API para que tus campañas optimicen hacia clientes high ticket."],["Amplificación sensorial y primaria","Técnicas para infiltrar los 5 sentidos en tu copy."],["Orquestación de campañas con base en algoritmo","Meta Ads con CBO, API de conversiones y segmentación mixta."],["Sistema de prompts de persuasión profunda","Archivos Markdown para configurar tu propio Claude Project o Gem como redactor de élite.",1]],
   close:"<b>Funnel Accelerator…</b> dotará a tu agencia del skill máximo: generar clientes de alto valor cuando quieras."},
- {no:"05",name:"Conversion Engine",tag:"⚙️ Máquina perpetua de generación de citas",date:"12 de junio 2026",short:"Tu máquina de generación de citas perpetuas.",
-  desc:"Un sistema 100% automatizado con IA y seguimiento de ventas del más alto nivel que genera citas de forma perpetua, sin inversión de tiempo.",
-  ben:[["🔥 Retainer de acero","Cuando ven cómo tu sistema aumenta ventas y “resucita” ventas viejas, es casi imposible que dejen de pagarte."],["⚙️ Eficiencia operativa radical","Speed to lead, activación de IA y seguimiento de largo plazo que explota tus ventas y las de tus clientes."],["🔏 De agencia a socio de crecimiento","Vendes un sistema que reemplaza vendedores mediocres con agentes IA que no descansan."]],
-  topics:[["La reconquista del mundo “post-lead”","El 95% de los leads no compran hoy (pero lo harán mañana)."],["Modelo científico de comportamiento humano","Un modelo de Stanford University aplicado al seguimiento perfecto."],["La estrategia del “hold infinito”","Sistemas de nutrición de 1 año construidos en solo 15 minutos."],["Total sales coverage","Fragmenta tu discurso de venta en piezas multicanal (WhatsApp, email, SMS)."],["Power snapshot para seguimiento comercial","Un snapshot comercial listo para instalar y ajustar en cualquier nicho.",1]],
+ {no:"05",icon:"engine",name:"Conversion Engine",sub:"Máquina perpetua de generación de citas",short:"Tu máquina de generación de citas perpetuas.",
+  hook:"El sistema automatizado 24/7 para convertir leads fríos en clientes precalificados ansiosos por trabajar contigo.",
+  body:"Implementarás una arquitectura de funnel automatizado que califica y persuade prospectos sin que hagas nada: transformarás interés casual en deseo urgente.\n\nTu agencia será una verdadera máquina de generación de citas sin trabajo manual.",
+  ben:[["Retainer de acero","Cuando ven cómo tu sistema aumenta ventas y “resucita” ventas viejas, es casi imposible que dejen de pagarte."],["Eficiencia operativa radical","Speed to lead, activación de IA y seguimiento de largo plazo que explota tus ventas y las de tus clientes."],["De agencia a socio de crecimiento","Vendes un sistema que reemplaza vendedores mediocres con agentes IA que no descansan."]],
+  topics:[["Modelo científico de comportamiento","Un modelo de Stanford University aplicado: entiende por qué un prospecto actúa (o no) y diseña cada interacción con precisión."],["Arquitectura de nurturing “Total Sales Coverage”","Los 3 pilares de automatización para un seguimiento de venta con 0% de esfuerzo humano, fragmentado en WhatsApp, email y SMS."],["Aceleración de conversión","Secuencias de alto impacto psicológico con tasas de activación superiores al 90% en WhatsApp."],["La reconquista del mundo “post-lead”","El 95% de los leads no compran hoy (pero lo harán mañana)."],["La estrategia del “hold infinito”","Sistemas de nutrición de 1 año construidos en solo 15 minutos."],["Recurso estratégico clasificado: power snapshot","Snapshot completo de flujo avanzado, explicado componente por componente, listo para instalar en cualquier nicho.",1]],
   close:"<b>Conversion Engine…</b> evitará que tires a la basura el 95% de tus leads y activará una mina de oro en piloto automático."},
- {no:"IA",special:true,name:"IA Protocol",tag:"👾 Entrega tu servicio con Claude Code · Valor $1,500 USD",date:"26 de junio 2026",short:"Claude Code para agencias IA.",
-  desc:"La transformación final: una cadena de producción con Claude Code como base para resolver el mayor cuello de botella de las agencias, el tiempo invertido en ads y entrega de servicio. Con Claude Code y el encadenamiento de skills, tu agencia será imparable.",
-  ben:[["⚙️ Automatiza la entrega","Dominar Claude Code para agencias no es negociable: es la nueva forma de operar."],["🤖 Empleados IA como media buyers","Claude puede crear, configurar, analizar y optimizar campañas de Meta Ads."],["⚠️ Evita ser reemplazado","Integra procesos agénticos y ofrece consultoría de IA para empresas por más de $5,000 USD."]],
-  topics:[["Claude Code: la nueva arma secreta de tu agencia","Cómo una agencia gana velocidad delegando a la IA."],["Instala, opera y diseña Claude Code como tu mejor empleado","Comandos y líneas de ensamble y producción para agencias."],["Skills: qué son y cómo hiper-aceleran tu agencia","Skill stack para agencias y productores."],["Conecta flujos completos de entrega","Buyer persona → copy → imagen → landing page."],["Integración de Claude con Meta Ads","Conecta vía API y crea todos los ángulos creativos de tus campañas.",1]],
+ {no:"IA",icon:"ia",special:true,name:"IA Protocol",sub:"Entrega tu servicio con Claude Code · Valor $1,500 USD",short:"Claude Code para agencias IA.",
+  alert:["Programa especial","Una sesión adicional valorada en <b>$1,500 USD</b>, incluida en el programa."],
+  hook:"La transformación final: una cadena de producción con Claude Code para resolver el mayor cuello de botella de las agencias, el tiempo invertido en ads y en la entrega del servicio.",
+  body:"Con Claude Code y el encadenamiento de skills, tu agencia será imparable.",
+  ben:[["Automatiza la entrega","Dominar Claude Code para agencias no es negociable: es la nueva forma de operar."],["Empleados IA como media buyers","Claude puede crear, configurar, analizar y optimizar campañas de Meta Ads."],["Evita ser reemplazado","Integra procesos agénticos y ofrece consultoría de IA para empresas por más de $5,000 USD."]],
+  topics:[["Claude Code: la nueva arma secreta de tu agencia","Cómo una agencia gana velocidad delegando a la IA."],["Instala, opera y diseña Claude Code como tu mejor empleado","Comandos y líneas de ensamble y producción para agencias."],["Skills: qué son y cómo hiperaceleran tu agencia","Skill stack para agencias y productores."],["Conecta flujos completos de entrega","Buyer persona → copy → imagen → landing page."],["Integración de Claude con Meta Ads","Conecta vía API y crea todos los ángulos creativos de tus campañas.",1]],
   close:"<b>IA Protocol…</b> prospecta, cierra y entrega el servicio con IA, sin pasar por el dolor de cabeza de n8n."},
- {no:"06",name:"Persuasion Secrets",tag:"🧠 Behavioral economics para agencias digitales",date:"10 de julio 2026",short:"Control de variables del proceso humano de toma de decisiones.",
-  desc:"Domina los sesgos que controlan invisiblemente cada decisión de compra. Tu competencia seguirá vendiendo con argumentos lógicos; tú implementarás protocolos psicológicos que bypasean la resistencia consciente.",
-  ben:[["🧠 Sesgos cognitivos orquestados","Los interruptores invisibles que gobiernan el 95% de las decisiones de compra."],["📄 Arquitecto de comportamiento","Diseña entornos donde el cliente fluye por su propia inercia hacia tu oferta."],["🔏 Consultoría de élite","Audita el proceso comercial de tu cliente y cobra miles de dólares por la intervención."]],
-  topics:[["Sistema 1 vs. Sistema 2 de Kahneman","Mantén al prospecto en un estado de fluidez cognitiva."],["Archivo maestro de sesgos cognitivos","Efecto Pratfall, Ikea, sesgo del esfuerzo, heurística de la confianza y más."],["Contraste y anclaje psicológico","Haz que tu tarifa high ticket se perciba como una oportunidad irrisoria."],["Protocolo de dirección a cierre","Usa el “default” para que renovar, agendar y comprar sea el camino de menor resistencia."],["The Behavioral Intervention Prompt","Diagnostica cualquier nicho en 5 fases de intervención conductual.",1]],
+ {no:"06",icon:"eye",name:"Persuasion Secrets",sub:"Psicología de influencia máxima",short:"Control de variables del proceso humano de toma de decisiones.",
+  hook:"Domina los sesgos que controlan invisiblemente cada decisión de compra y eleva drásticamente tus tasas de conversión.",
+  body:"Los sesgos cognitivos son los interruptores neurológicos invisibles que gobiernan el 95% de las decisiones de compra que tus prospectos creen tomar “racionalmente”.\n\nMientras tu competencia sigue vendiendo con argumentos lógicos que el cerebro ignora, tú implementarás protocolos psicológicos que bypasean la resistencia consciente.",
+  ben:[["Sesgos cognitivos orquestados","Los interruptores invisibles que gobiernan el 95% de las decisiones de compra."],["Arquitecto de comportamiento","Diseña entornos donde el cliente fluye por su propia inercia hacia tu oferta."],["Consultoría de élite","Audita el proceso comercial de tu cliente y cobra miles de dólares por la intervención."]],
+  topics:[["Amplificación de confianza","Protocolo psicológico que elimina cualquier vestigio de escepticismo y transforma prospectos reticentes en clientes que defienden tu oferta."],["El arsenal de heurísticas críticas para agencias","Activa los 7 sesgos cognitivos más poderosos estudiados: efecto Pratfall, efecto Ikea, sesgo del esfuerzo, heurística de la confianza y más."],["Diseño de la ruta de la decisión","Particionamiento, defaults y gestión de la carga cognitiva para que decir “sí” sea el camino de menor resistencia."],["Sistema 1 vs. Sistema 2 de Kahneman","Mantén al prospecto en un estado de fluidez cognitiva."],["Contraste y anclaje psicológico","Haz que tu tarifa high ticket se perciba como una oportunidad irrisoria."],["The Behavioral Intervention Prompt","Diagnostica cualquier nicho en 5 fases de intervención conductual.",1],["Recurso estratégico clasificado","El Blueprint Maestro de Behavioral Biases para Agencias: mapa táctico de los sesgos más influyentes."]],
   close:"<b>Persuasion Secrets…</b> le pondrá fin al marketing intuitivo.",
-  ethic:"<b>Nota ética:</b> el contenido de este módulo es tan potente que podría percibirse como manipulación. Si tu base es el servicio, es persuasión pura. La herramienta es responsabilidad de quien la usa."},
- {no:"07",name:"Profit Max",tag:"💰 Productiza tu agencia y libera tu tiempo",date:"24 de julio 2026",short:"Productiza tu agencia y aumenta tu rentabilidad.",
-  desc:"Escapa de la “jaula de oro” de las agencias tradicionales y transmuta tu servicio en un sistema de alta rentabilidad que opera sin tu intervención constante. Tu agencia nació para servirte: haz que lo haga y construya tu patrimonio familiar.",
-  ben:[["🏦 De operador a dueño de activos","Cada nuevo cliente es más dinero y menos tiempo invertido."],["🗂️ Estandarización real","Estructuras donde 2–3 personas gestionan 10–15 clientes premium con margen superior al 50%."],["📁 Estatus de inversor","Selecciona solo a los mejores clientes y opera desde la abundancia."]],
-  topics:[["La aniquilación de la customización","El sistema de “saco a medida” para trabajar 3 veces menos cobrando lo mismo."],["Onboarding de autoridad radical","Aprobaciones por default y adiós a la “juntitis” desde el día uno."],["Matemática de funnel defensiva","Educa al cliente en métricas de negocio reales."],["Ingeniería de metaprompting","Briefings, clústeres de dolor y copys en minutos, no en días."],["La escalera de valor híbrida (agencia, SaaS y consulting)","Usa tu agencia como laboratorio para vender propiedad intelectual y software.",1]],
+  ethic:"<b>Nota ética.</b> El contenido de este módulo es tan potente que podría percibirse como manipulación. Si tu base es el servicio, es persuasión pura. La herramienta es responsabilidad de quien la usa."},
+ {no:"07",icon:"diamond",name:"Profit Max",sub:"Productiza tu agencia y blinda la retención de clientes high ticket",short:"Productiza tu agencia y aumenta tu rentabilidad.",
+  alert:["Alerta de oportunidad única","<b>La joya de la corona de este training.</b> ¡Alto valor para tu agencia!"],
+  hook:"Domina la productización de tu servicio, controla el marco cliente-agencia y entrega resultados consistentes que te den clientes incondicionales por años.",
+  body:"Todos los sistemas de tu agencia correrán en perfecta armonía: una máquina de generación de valor y rentabilidad generacional para construir tu patrimonio con el sistema operativo que maximiza LTV y rentabilidad.\n\nNo vas a aprender “tips para mantener clientes contentos”, sino un sistema estructurado y repetible para la dominancia de la relación, maximizar la recompra y minimizar el tiempo invertido con cada cliente.",
+  ben:[["De operador a dueño de activos","Cada nuevo cliente es más dinero y menos tiempo invertido."],["Estandarización real","Estructuras donde 2–3 personas gestionan 10–15 clientes premium con margen superior al 50%."],["Estatus de inversor","Selecciona solo a los mejores clientes y opera desde la abundancia."]],
+  topics:[["Onboarding y servicio lean","Diseña tu flujo para que cada nuevo cliente sea un activo que construye tu libertad, no una carga que destruye tu pasión."],["Productización de servicio","Procesos, SOPs y frameworks para que tu servicio nunca más sea un “dolor de cabeza personalizado”."],["Elaboración de contratos","Contratos pulidos que blindan tu valor, marcan límites y protegen tu trabajo."],["Procesos de reporting sin intervención humana","Reportes y protocolos que generan confianza con el cliente y reducen a cero tu tiempo en ellos."],["La aniquilación de la customización","El sistema de “saco a medida” para trabajar 3 veces menos cobrando lo mismo."],["Matemática de funnel defensiva","Educa al cliente en métricas de negocio reales."],["Ingeniería de metaprompting","Briefings, clústeres de dolor y copys en minutos, no en días."],["La escalera de valor híbrida (agencia, SaaS y consulting)","Usa tu agencia como laboratorio para vender propiedad intelectual y software.",1]],
   close:"<b>Profit Max…</b> convertirá a tu agencia en el vehículo que te devolverá tu libertad."}
 ];
 const LOGOS=38;
 
 /* ---------- Render ---------- */
-const esc=s=>s;
-const list=arr=>'<ol>'+arr.map(([t,d])=>`<li><span>${t}</span><span>${d==='PDF'?'📃 Descargable':'▶ '+d}</span></li>`).join('')+'</ol>';
-document.getElementById('syl-hl').innerHTML=HL.map(([h,a])=>`<h5>${h}</h5>`+list(a)).join('');
-document.getElementById('syl-ag').innerHTML=list(AG);
-document.getElementById('syl-ads').innerHTML=list(ADS);
+const pad=n=>String(n).padStart(2,'0');
+const play='<svg aria-hidden="true"><use href="#play"/></svg>';
+const dur=d=>d==='PDF'?'Descargable':d;
+const item=(i,t,{x,v,star}={})=>`<li><div class="row"><span class="n g">${pad(i+1)}</span><div><div class="t">${t}${star?'<i>★ Destacado</i>':''}</div>${x?`<p class="x">${x}</p>`:''}${v?`<ul class="v">${v.map(([a,d])=>`<li>${play}<span>${a}</span><span class="d">${dur(d)}</span></li>`).join('')}</ul>`:''}</div></div></li>`;
+const LISTS={
+  HL:HL.map(([h,a],i)=>item(i,h,{v:a})).join(''),
+  AG:AG.map(([t,d],i)=>item(i,t,{x:`<span style="color:var(--mute)">Video · ${d}</span>`})).join(''),
+  ADS:ADS.map(([t,d,x],i)=>item(i,t,{x:x+` <span style="color:var(--mute)">· ${d}</span>`})).join(''),
+  FUND:FUND.map(([t,x],i)=>item(i,t,{x})).join('')
+};
+let dId=0;
+const disclosure=(html,label)=>{const id='d'+(++dId);return `<button type="button" class="disc-btn" aria-expanded="false" aria-controls="${id}" data-open="${/temas/i.test(label)?'Ocultar temas':'Ocultar temario'}" data-closed="${label}"><span>${label}</span><svg aria-hidden="true"><use href="#chev"/></svg></button><div class="disc-panel" id="${id}" inert><div><ol class="tl">${html}</ol></div></div>`};
+document.querySelectorAll('.disc[data-items]').forEach(el=>{el.innerHTML=disclosure(LISTS[el.dataset.items],el.dataset.label)});
 
+const badge=k=>`<div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="url(#ig)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg></div>`;
 document.getElementById('mods').innerHTML=MODS.map(m=>`
 <article class="mod rv${m.special?' special':''}">
-  <div class="mod-side"><div><div class="lbl">${m.special?'🔥 Programa especial':'Macromódulo'}</div><div class="no g">${m.no}</div></div><div class="date">🗓️ ${m.date}</div></div>
-  <div class="mod-main">
-    <h3 class="h">${m.name}</h3>
-    <div class="tagline g">${m.tag}</div>
-    <p>${m.desc}</p>
-    <div class="mod-ben">${m.ben.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('')}</div>
-    <details class="syl"><summary>Algunos temas del macromódulo</summary><div class="syl-body">
-      ${m.topics.map(([b,t,s])=>`<div class="topic"><b>${b}${s?'<em>⭐</em>':''}</b><p>${t}</p></div>`).join('')}
-      ${m.ethic?`<div class="ethic">${m.ethic}</div>`:''}
-    </div></details>
-    <p class="closing">${m.close}</p>
+  ${m.alert?`<div class="info"><span class="tag">${m.alert[0]}</span><p>${m.alert[1]}</p></div>`:''}
+  <div class="mod-head">
+    <span class="mod-no g">${m.no}</span>
+    ${badge(m.icon)}
+    <div class="mod-when">${m.special?'Programa especial':'Macromódulo · sesión en vivo'}<b>Fecha por definir · inicios 2027</b></div>
   </div>
+  <h3 class="h">${m.name}</h3>
+  <p class="sub g">${m.sub}</p>
+  <p class="hook">${m.hook}</p>
+  <p class="body">${m.body}</p>
+  <div class="bens"><h4>Lo que obtienes</h4>${m.ben.map(([b,t])=>`<div class="ben"><b>${b}</b><span>${t}</span></div>`).join('')}</div>
+  <div class="disc">${disclosure(m.topics.map(([t,x,s],i)=>item(i,t,{x,star:s})).join(''),`Ver temas del macromódulo · ${m.topics.length}`)}</div>
+  ${m.ethic?`<div class="info ethic"><span class="tag">Nota ética</span><p>${m.ethic.replace(/^<b>Nota ética\.<\/b>\s*/,'')}</p></div>`:''}
+  <p class="closing">${m.close}</p>
 </article>`).join('');
 
-document.getElementById('sum-mods').innerHTML=MODS.map(m=>`<div class="sum-row"><div><b>${m.name}</b><span class="d">🗓️ ${m.date} · ${m.short}</span></div>${m.special?'<span class="v">$1,500</span>':''}</div>`).join('')+'<div class="sum-row"><div><b>Programa avanzado 100% en vivo</b></div><span class="v">$5,800</span></div>';
+document.getElementById('sum-mods').innerHTML=MODS.map(m=>`<div class="sum-row"><div><b>${m.name}</b><span class="d">${m.short}</span></div>${m.special?'<span class="v">$1,500</span>':''}</div>`).join('')+'<div class="sum-row"><div><b>Programa avanzado 100% en vivo</b><span class="d">Fecha por definir · inicios 2027</span></div><span class="v">$5,800</span></div>';
 
 const track=document.getElementById('track');
-const imgs=Array.from({length:LOGOS},(_,i)=>`<img src="assets/clientes/TNAM-Logos-Carrusel-${i+1}.png" alt="" loading="lazy" width="120" height="120">`).join('');
+const imgs=Array.from({length:LOGOS},(_,i)=>`<img src="assets/clientes/TNAM-Logos-Carrusel-${i+1}.png" alt="" loading="lazy" width="110" height="110">`).join('');
 track.innerHTML=imgs+imgs;
 
 /* ---------- UI ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.disc-btn'); if(!b) return;
+  const p=document.getElementById(b.getAttribute('aria-controls'));
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open);
+  b.querySelector('span').textContent=open?b.dataset.open:b.dataset.closed;
+  p.classList.toggle('open',open); p.inert=!open;
+});
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('scrolled',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
@@ -795,7 +899,7 @@ const burger=document.getElementById('burger'),links=document.getElementById('li
 burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='☰'}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.rv,.progress').forEach(el=>io.observe(el));
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
